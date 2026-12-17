@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * Seed data dummy SI-LB3 Sumbar.
  * - Lokasi & wilayah nyata, nama entitas FIKTIF.
@@ -17,6 +17,7 @@ import { buatRuteSimulasi, durasiRencanaMenit } from "../src/lib/domain/simulasi
 import { tentukanHasilVerifikasi } from "../src/lib/domain/verifikasi";
 import { KENDARAAN_INFEKSIUS, kelompokAreaUntuk } from "../src/config/regulasi";
 import { awalHari, tambahHari } from "../src/lib/waktu";
+import { kategoriUntukKode, type KategoriLimbah } from "../src/lib/domain/sertifikasi";
 
 try {
   process.loadEnvFile(".env");
@@ -55,7 +56,7 @@ const lusa = tambahHari(awalHari(NOW), 2);
 async function bersihkan() {
   const p = prisma as any;
   for (const m of [
-    "notifikasi", "logTracking", "batchPengelolaan", "verifikasi", "serahTerima", "manifes", "penugasan",
+    "percobaanLogin", "berkas", "sertifikasi", "notifikasi", "logTracking", "batchPengelolaan", "verifikasi", "serahTerima", "manifes", "penugasan",
     "itemPermintaan", "permintaan", "perjalanan", "stokTPS", "dokumenKompetensi", "personel", "kendaraan",
     "tarifLayanan", "profilTimbulan", "user", "penghasil", "pengelola", "areaPenyimpanan", "fasilitas",
     "jenisLimbah", "wilayah",
@@ -136,8 +137,8 @@ async function main() {
       wilayahId: W[def.wilayah].id,
       lat: t.lat,
       lng: t.lng,
-      nomorIzin: `SK.${ri(100, 999)}/MENLHK/PSLB3/${2023 + (i % 3)}`,
-      izinBerlakuSampai: ago(-ri(300, 1200)),
+      jenisKegiatan: JSON.stringify(i === 0 ? ["PENGANGKUTAN", "PENGUMPULAN"] : i % 2 ? ["PENGANGKUTAN", "PENGOLAHAN"] : ["PENGANGKUTAN"]),
+      penanggungJawab: namaOrang(),
       biayaAngkutPerKm: def.angkutPerKm,
       biayaMinimum: 750000,
       kontak: noHp(),
@@ -198,11 +199,37 @@ async function main() {
       }
     }
   });
-  await simpanBanyak("pengelola", pengelola.map(({ id, nama, alamat, wilayahId, lat, lng, nomorIzin, izinBerlakuSampai, biayaAngkutPerKm, biayaMinimum, kontak }) => ({ id, nama, alamat, wilayahId, lat, lng, nomorIzin, izinBerlakuSampai, biayaAngkutPerKm, biayaMinimum, kontak })));
+  await simpanBanyak("pengelola", pengelola.map(({ id, nama, alamat, wilayahId, lat, lng, jenisKegiatan, penanggungJawab, biayaAngkutPerKm, biayaMinimum, kontak }) => ({ id, nama, alamat, wilayahId, lat, lng, jenisKegiatan, penanggungJawab, biayaAngkutPerKm, biayaMinimum, kontak, createdAt: ago(900) })));
   await simpanBanyak("tarifLayanan", tarif);
   await simpanBanyak("kendaraan", kendaraan.map((k) => ({ id: k.id, pengelolaId: k.pengelolaId, nopol: k.nopol, jenis: k.jenis, kapasitasKg: k.kapasitasKg, jenisLimbahDiizinkan: JSON.stringify(k.izin), izinAngkutBerlakuSampai: k.izinSampai, status: "SIAGA" })));
   await simpanBanyak("personel", personel.map((p) => ({ ...p, nik: `13${ri(10, 77)}${String(ri(1000000000, 9999999999)).padStart(12, "0")}`, noHp: noHp(), aktif: true })));
   await simpanBanyak("dokumenKompetensi", dokumen);
+
+  // ---------- Sertifikasi pengelola (DATA CONTOH: nomor & penerbit fiktif) ----------
+  const PENERBIT_CONTOH = "Instansi Penerbit Contoh (DATA CONTOH)";
+  let nSert = 0;
+  const sertifikasi: any[] = [];
+  const nomorContoh = (kode: string, tahun: number) => `CONTOH-SERT/${kode}/${String(++nSert).padStart(3, "0")}/${tahun}`;
+  const kategoriDari = (kode: string[]) => [...new Set(kode.map(kategoriUntukKode).filter(Boolean))] as KategoriLimbah[];
+  pengelola.forEach((pg) => {
+    const kat = kategoriDari(pg.def.layanan);
+    const terbit = ago(ri(200, 500));
+    const base = { pengelolaId: pg.id, penerbit: PENERBIT_CONTOH, contoh: true, diperiksaOlehId: null, diperiksaAt: plus(terbit, 5 * HARI) };
+    if (pg.id === 6) {
+      // Sertifikat lama kedaluwarsa + perpanjangan menunggu verifikasi DLH → belum muncul di pencarian.
+      sertifikasi.push({ ...base, nomor: nomorContoh("PGK", 2023), jenisKegiatan: "PENGANGKUTAN", kategoriLimbah: JSON.stringify(kat), tanggalTerbit: ago(1100), berlakuSampai: ago(12), status: "TERVERIFIKASI", createdAt: ago(1100) });
+      sertifikasi.push({ ...base, nomor: nomorContoh("PGK", 2026), jenisKegiatan: "PENGANGKUTAN", kategoriLimbah: JSON.stringify(kat), tanggalTerbit: ago(8), berlakuSampai: ago(-1817), status: "MENUNGGU", diperiksaAt: null, createdAt: ago(2) });
+      return;
+    }
+    sertifikasi.push({ ...base, nomor: nomorContoh("PGK", terbit.getUTCFullYear()), jenisKegiatan: "PENGANGKUTAN", kategoriLimbah: JSON.stringify(kat), tanggalTerbit: terbit, berlakuSampai: ago(-ri(400, 1500)), status: "TERVERIFIKASI", createdAt: terbit });
+    if (pg.id === 1) {
+      sertifikasi.push({ ...base, nomor: nomorContoh("PGP", 2026), jenisKegiatan: "PENGUMPULAN", kategoriLimbah: JSON.stringify(["KIMIA_LAB", "ELEKTRONIK"]), tanggalTerbit: ago(10), berlakuSampai: ago(-1800), status: "MENUNGGU", diperiksaAt: null, createdAt: ago(1) });
+    }
+    if (pg.id === 4) {
+      sertifikasi.push({ ...base, nomor: nomorContoh("PGL", 2025), jenisKegiatan: "PENGOLAHAN", kategoriLimbah: JSON.stringify(["BATERAI"]), tanggalTerbit: ago(60), berlakuSampai: ago(-1700), status: "DITOLAK", alasanTolak: "Dokumen pendukung tidak terbaca; mohon unggah ulang salinan izin yang jelas.", createdAt: ago(20) });
+    }
+  });
+  await simpanBanyak("sertifikasi", sertifikasi);
 
   const bolehAngkut = (k: K, kode: string[]) => kode.every((c) => k.izin.includes(c) && (c !== "A337-1" || KENDARAAN_INFEKSIUS.includes(k.jenis)));
   const personelValid = (pgId: number, jenisP: string) => {
@@ -228,6 +255,7 @@ async function main() {
         lng: t.lng,
         tanggalTerdaftar: def.masalah === "TIDAK_PERNAH" ? ago(ri(200, 300)) : ago(ri(700, 1500)),
         kontak: noHp(),
+        penanggungJawab: namaOrang(),
       },
     };
   });
@@ -747,6 +775,18 @@ async function main() {
     n(u, "STATUS_DOKUMEN", "Kendaraan menuju fasilitas", `${jRS.row.kode} berangkat menuju ${jRS.fas.nama}.`, `/dlh/verifikasi`, true, 0.03);
   }
   await simpanBanyak("notifikasi", notif);
+
+  // Postgres: seed menyisipkan id eksplisit, jadi sequence autoincrement harus disetel ulang
+  // agar data baru (mis. pendaftaran akun) tidak bentrok id.
+  if ((process.env.DATABASE_URL ?? "").startsWith("postgres")) {
+    for (const tabel of [
+      "Wilayah", "User", "JenisLimbah", "Penghasil", "ProfilTimbulan", "Pengelola", "TarifLayanan", "StokTPS", "Permintaan", "ItemPermintaan",
+      "Kendaraan", "Personel", "DokumenKompetensi", "Penugasan", "Perjalanan", "LogTracking", "Manifes", "SerahTerima", "Verifikasi",
+      "Fasilitas", "AreaPenyimpanan", "BatchPengelolaan", "Notifikasi", "Sertifikasi", "Berkas", "PercobaanLogin",
+    ]) {
+      await prisma.$executeRawUnsafe(`SELECT setval(pg_get_serial_sequence('"${tabel}"', 'id'), COALESCE((SELECT MAX(id) FROM "${tabel}"), 0) + 1, false)`);
+    }
+  }
 
   const ringkas = {
     permintaan: permintaan.length,

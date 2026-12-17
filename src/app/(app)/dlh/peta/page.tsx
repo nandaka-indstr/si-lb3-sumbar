@@ -1,3 +1,4 @@
+import { isFasyankes } from "@/lib/domain/konstanta";
 import { Funnel } from "lucide-react";
 import { wajibDlh } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -42,7 +43,7 @@ export default async function PetaAliran({ searchParams }: { searchParams: Promi
   const markers: MarkerPeta[] = [
     ...penghasil
       .filter((p) => !wilayahId || p.wilayahId === wilayahId)
-      .map((p) => ({ id: `ph${p.id}`, lat: p.lat, lng: p.lng, warna: p.tipe === "RUMAH_SAKIT" ? WARNA_PETA.rs : WARNA_PETA.industri, radius: 6, label: p.nama, popup: [p.nama, `${p.sektor} · ${p.wilayah.nama}`, `Setor periode ini: ${berat(totalPh.get(String(p.id)) ?? 0)}`] })),
+      .map((p) => ({ id: `ph${p.id}`, lat: p.lat, lng: p.lng, warna: isFasyankes(p.tipe) ? WARNA_PETA.rs : WARNA_PETA.industri, radius: 6, label: p.nama, popup: [p.nama, `${p.sektor} · ${p.wilayah.nama}`, `Setor periode ini: ${berat(totalPh.get(String(p.id)) ?? 0)}`] })),
     ...pengelola.map((p) => ({ id: `pg${p.id}`, lat: p.lat, lng: p.lng, warna: WARNA_PETA.pengelola, radius: 9, label: p.nama, popup: [p.nama, "Pengelola (pengangkut)", `Diangkut: ${berat(totalPg.get(String(p.id)) ?? 0)}`] })),
     ...fasilitas.map((f) => ({ id: `f${f.id}`, lat: f.lat, lng: f.lng, warna: WARNA_PETA.fasilitas, radius: 12, label: f.nama, popup: [f.nama, "Fasilitas penampungan DLH", `Diterima: ${berat(totalFas.get(String(f.id)) ?? 0)}`] })),
   ];

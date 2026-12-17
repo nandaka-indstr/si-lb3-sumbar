@@ -54,15 +54,16 @@ model JenisLimbah {
 model Penghasil {
   id               Int              @id @default(autoincrement())
   nama             String
-  tipe             String // INDUSTRI | RUMAH_SAKIT
-  sektor           String
+  tipe             String // lihat TIPE_PENGHASIL (RUMAH_SAKIT | PUSKESMAS | KLINIK | LABORATORIUM | INDUSTRI | BENGKEL | LAINNYA)
+  sektor           String           @default("")
   alamat           String
   wilayahId        Int
   wilayah          Wilayah          @relation(fields: [wilayahId], references: [id])
   lat              Float
   lng              Float
-  tanggalTerdaftar DateTime
-  kontak           String
+  tanggalTerdaftar DateTime         @default(now())
+  kontak           String // nomor telepon
+  penanggungJawab  String           @default("")
   users            User[]
   profil           ProfilTimbulan[]
   stok             StokTPS[]
@@ -87,12 +88,14 @@ model Pengelola {
   wilayah           Wilayah        @relation(fields: [wilayahId], references: [id])
   lat               Float
   lng               Float
-  nomorIzin         String
-  izinBerlakuSampai DateTime
-  biayaAngkutPerKm  Float
-  biayaMinimum      Float
+  jenisKegiatan     String         @default("[]") // JSON array JENIS_KEGIATAN
+  biayaAngkutPerKm  Float          @default(15000)
+  biayaMinimum      Float          @default(750000)
   kontak            String
+  penanggungJawab   String         @default("")
+  createdAt         DateTime       @default(now())
   users             User[]
+  sertifikasi       Sertifikasi[]
   tarif             TarifLayanan[]
   kendaraan         Kendaraan[]
   personel          Personel[]
@@ -354,6 +357,53 @@ model BatchPengelolaan {
   beratResiduKg     Float?
   status            String          @default("DITERIMA") // DITERIMA | DIPROSES | SELESAI
   dokumenBukti      String          @default("[]") // JSON [{nama, url}]
+}
+
+/// Sertifikasi/perizinan pengelola. Status KEDALUWARSA tidak disimpan:
+/// dihitung dari berlakuSampai (lihat src/lib/domain/sertifikasi.ts).
+model Sertifikasi {
+  id              Int       @id @default(autoincrement())
+  pengelolaId     Int
+  pengelola       Pengelola @relation(fields: [pengelolaId], references: [id], onDelete: Cascade)
+  nomor           String
+  jenisKegiatan   String // PENGANGKUTAN | PENGUMPULAN | PEMANFAATAN | PENGOLAHAN | PENIMBUNAN
+  kategoriLimbah  String // JSON array KATEGORI_LIMBAH
+  penerbit        String
+  tanggalTerbit   DateTime
+  berlakuSampai   DateTime
+  status          String    @default("MENUNGGU") // MENUNGGU | TERVERIFIKASI | DITOLAK
+  alasanTolak     String?
+  dokumenUrl      String?
+  dokumenNama     String?
+  contoh          Boolean   @default(false) // data contoh dari seed
+  diperiksaOlehId Int?
+  diperiksaAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([pengelolaId])
+  @@index([status])
+}
+
+/// Isi file upload disimpan di database agar tetap ada di hosting serverless.
+model Berkas {
+  id        Int      @id @default(autoincrement())
+  kunci     String   @unique // nama file di URL /api/files/{kunci}
+  nama      String
+  mime      String
+  ukuran    Int
+  data      Bytes
+  publik    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+/// Catatan percobaan login gagal untuk pembatasan (rate limit) di lingkungan serverless.
+model PercobaanLogin {
+  id    Int      @id @default(autoincrement())
+  kunci String
+  waktu DateTime @default(now())
+
+  @@index([kunci, waktu])
 }
 
 model Notifikasi {

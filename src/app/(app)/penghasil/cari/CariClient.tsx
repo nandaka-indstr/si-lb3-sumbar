@@ -5,6 +5,7 @@ import { Fragment, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, RotateCcw, Trophy } from "lucide-react";
 import { BOBOT_SAW_DEFAULT } from "@/config/regulasi";
 import { hitungSaw, JENIS_KRITERIA, LABEL_KRITERIA, normalisasiBobot, type Bobot, type KriteriaSaw } from "@/lib/domain/saw";
+import { BadgeTersertifikasi } from "@/components/sertifikasi";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, EmptyState, TBody, TD, TH, THead, TR, Table } from "@/components/ui";
 
 export type AlternatifRow = {
@@ -21,6 +22,7 @@ export type AlternatifRow = {
   orderSelesai: number;
   tonaseKg: number;
   leadTimeJam: number;
+  tersertifikasi: boolean;
 };
 
 const K: KriteriaSaw[] = ["biaya", "jarak", "ketepatan", "kesesuaian"];
@@ -94,6 +96,11 @@ export function CariClient({ alternatif, jenis }: { alternatif: AlternatifRow[];
                         {terbuka ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
                         {a.nama}
                       </button>
+                      {a.tersertifikasi ? (
+                        <span className="ml-5 inline-block">
+                          <BadgeTersertifikasi kecil />
+                        </span>
+                      ) : null}
                       <p className="pl-5 text-xs text-muted-foreground">
                         {a.wilayah} · jemput tercepat {a.jadwalTercepat ? new Date(a.jadwalTercepat).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short" }) : "-"}
                       </p>

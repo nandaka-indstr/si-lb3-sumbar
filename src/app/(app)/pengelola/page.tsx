@@ -1,9 +1,10 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { CalendarDays, ClipboardList, Inbox, Map, Route, ScanLine, TriangleExclamationPoint, Truck } from "lucide-react";
 import { wajibPengelola } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { cekKelayakanPersonel, statusDokumen, utilisasiArmada } from "@/lib/domain/kapasitas";
 import { LABEL_JENIS_DOKUMEN } from "@/lib/domain/konstanta";
+import { sertifikasiAktif, statusEfektif } from "@/lib/domain/sertifikasi";
 import { Alert, Card, CardContent, CardHeader, CardTitle, EmptyState, LinkButton, PageHeader, Stat } from "@/components/ui";
 import { DokumenBadge, StatusBadge } from "@/components/badges";
 import { berat, persen, relatif, tanggal } from "@/lib/format";
@@ -16,7 +17,7 @@ export default async function DasborPengelola() {
   const now = new Date();
   const besok = tambahHari(awalHari(now), 1);
   const [pg, hitung, baru, kendaraan, personel, tugasBesok, aktif] = await Promise.all([
-    prisma.pengelola.findUniqueOrThrow({ where: { id: pengelolaId }, include: { wilayah: true } }),
+    prisma.pengelola.findUniqueOrThrow({ where: { id: pengelolaId }, include: { wilayah: true, sertifikasi: true } }),
     prisma.permintaan.groupBy({ by: ["status"], where: { pengelolaId }, _count: true }),
     prisma.permintaan.findMany({ where: { pengelolaId, status: "DIAJUKAN" }, include: { penghasil: true, items: true }, orderBy: { diajukanAt: "desc" }, take: 5 }),
     prisma.kendaraan.findMany({ where: { pengelolaId } }),
@@ -24,6 +25,8 @@ export default async function DasborPengelola() {
     prisma.penugasan.findMany({ where: { tanggalJemput: { gte: besok, lt: tambahHari(besok, 1) }, permintaan: { pengelolaId, status: "DIJADWALKAN" } }, include: { permintaan: { include: { items: true } } } }),
     prisma.permintaan.findMany({ where: { pengelolaId, status: { in: ["DIJEMPUT", "DALAM_PERJALANAN", "TIBA_DI_FASILITAS"] } }, include: { penghasil: true, penugasan: { include: { kendaraan: true } } } }),
   ]);
+  const sertAktif = sertifikasiAktif(pg.sertifikasi, now);
+  const sertMenunggu = pg.sertifikasi.filter((x) => statusEfektif(x, now) === "MENUNGGU").length;
   const n = (s: string) => hitung.find((h) => h.status === s)?._count ?? 0;
   const kap = kendaraan.filter((k) => k.status !== "PERAWATAN").reduce((s, k) => s + k.kapasitasKg, 0);
   const muatanBesok = tugasBesok.reduce((s, t) => s + t.permintaan.items.reduce((a, i) => a + i.beratKgDiminta, 0), 0);
@@ -35,7 +38,7 @@ export default async function DasborPengelola() {
     <div className="flex flex-col gap-5">
       <PageHeader
         judul={`Halo, tim ${pg.nama} 🚚`}
-        deskripsi={`Pengelola limbah B3 · ${pg.wilayah.nama} · izin ${pg.nomorIzin}`}
+        deskripsi={`Pengelola limbah B3 · ${pg.wilayah.nama} · ${sertAktif.length ? `${sertAktif.length} sertifikasi aktif` : "belum ada sertifikasi aktif"}`}
         aksi={
           <>
             <LinkButton href="/pengelola/scan" variant="outline">
@@ -47,6 +50,21 @@ export default async function DasborPengelola() {
           </>
         }
       />
+      {!sertAktif.length ? (
+        <Alert variant="warning">
+          <TriangleExclamationPoint />
+          <div className="flex-1">
+            <p className="font-medium">Belum ada sertifikasi aktif</p>
+            <p>
+              Perusahaan Anda belum tampil di pencarian penghasil sampai minimal satu sertifikasi diverifikasi DLH dan masih berlaku.
+              {sertMenunggu ? ` ${sertMenunggu} sertifikasi sedang menunggu verifikasi.` : ""}{" "}
+              <Link href="/pengelola/sertifikasi" className="font-semibold underline">
+                Kelola sertifikasi
+              </Link>
+            </p>
+          </div>
+        </Alert>
+      ) : null}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Permintaan baru" nilai={n("DIAJUKAN")} sub="menunggu diterima/ditolak" icon={<Inbox />} tone={n("DIAJUKAN") ? "warning" : "default"} />
         <Stat label="Perlu dijadwalkan" nilai={n("DITERIMA")} sub={`${n("DIJADWALKAN")} sudah terjadwal`} icon={<CalendarDays />} />

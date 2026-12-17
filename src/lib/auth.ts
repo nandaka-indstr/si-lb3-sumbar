@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { prisma } from "./db";
-import type { Peran } from "./domain/konstanta";
+import { LABEL_TIPE_PENGHASIL, type Peran } from "./domain/konstanta";
 import { bacaTokenSesi, COOKIE_SESI, type Sesi } from "./session";
 
 export const getSesi = cache(async (): Promise<Sesi | null> => {
@@ -42,7 +42,7 @@ export async function sesiAksi(peran?: Peran | Peran[]): Promise<Sesi> {
 export const getProfilHeader = cache(async (s: Sesi) => {
   if (s.peran === "PENGHASIL" && s.penghasilId) {
     const p = await prisma.penghasil.findUnique({ where: { id: s.penghasilId }, select: { nama: true, tipe: true } });
-    return { organisasi: p?.nama ?? "-", sub: p?.tipe === "RUMAH_SAKIT" ? "Penghasil · Rumah sakit" : "Penghasil · Industri" };
+    return { organisasi: p?.nama ?? "-", sub: `Penghasil · ${LABEL_TIPE_PENGHASIL[p?.tipe ?? ""] ?? "-"}` };
   }
   if (s.peran === "PENGELOLA" && s.pengelolaId) {
     const p = await prisma.pengelola.findUnique({ where: { id: s.pengelolaId }, select: { nama: true } });

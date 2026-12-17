@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSesi } from "@/lib/auth";
 import { dataSetoran } from "@/lib/server/agregat";
 import { keCsv } from "@/lib/utils";
+import { LABEL_TIPE_PENGHASIL } from "@/lib/domain/konstanta";
 import { hariKey } from "@/lib/waktu";
 
 /** Ekspor agregat D3: per bulan × kab/kota × tipe penghasil × jenis limbah. */
@@ -26,7 +27,7 @@ export async function GET(req: NextRequest) {
   const data = [...m.values()].sort((a, b) => a.bulan.localeCompare(b.bulan) || a.wilayah.localeCompare(b.wilayah) || a.kode.localeCompare(b.kode));
   const csv = keCsv(
     ["Bulan", "Kab/Kota", "Tipe penghasil", "Kode limbah", "Nama limbah", "Kategori", "Berat (kg)", "Jumlah setoran"],
-    data.map((x) => [x.bulan, x.wilayah, x.tipe === "RUMAH_SAKIT" ? "Rumah sakit" : "Industri", x.kode, x.nama, x.kategori, Math.round(x.kg * 10) / 10, x.setoran.size]),
+    data.map((x) => [x.bulan, x.wilayah, LABEL_TIPE_PENGHASIL[x.tipe] ?? x.tipe, x.kode, x.nama, x.kategori, Math.round(x.kg * 10) / 10, x.setoran.size]),
   );
   return new NextResponse(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="agregat-limbah-b3-${hariKey(new Date())}.csv"` } });
 }

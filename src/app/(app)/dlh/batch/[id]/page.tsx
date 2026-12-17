@@ -98,7 +98,7 @@ export default async function BatchDetail({ params }: { params: Promise<{ id: st
                     <Textarea id="hasil" name="hasil" rows={2} defaultValue={b.hasil ?? ""} placeholder="mis. Insinerasi suhu 1.000°C, abu dikemas untuk penimbunan" />
                   </Field>
                 </div>
-                <Field label="Unggah bukti (foto / berita acara PDF, ≤ 5 MB per file)" htmlFor="bukti">
+                <Field label="Unggah bukti (foto / berita acara PDF, ≤ 2 MB per file)" htmlFor="bukti">
                   <Input id="bukti" name="bukti" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple />
                 </Field>
                 <SubmitButton className="sm:self-start">

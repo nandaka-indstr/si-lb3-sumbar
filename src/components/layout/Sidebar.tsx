@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
+  BadgeCheck,
   Bell,
   BookOpen,
   Car,
@@ -50,6 +51,7 @@ const ICON: Record<string, typeof Bell> = {
   file: FileText,
   alert: TriangleExclamationPoint,
   chart: ChartColumn,
+  badge: BadgeCheck,
 };
 
 export function Sidebar({ nav }: { nav: { grup: string; items: NavItem[] }[] }) {

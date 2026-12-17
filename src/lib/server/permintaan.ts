@@ -5,6 +5,7 @@ import { jarakJalanKm, type Titik } from "@/lib/domain/geo";
 import { jadwalTercepat, type KendaraanCek } from "@/lib/domain/kapasitas";
 import { kendaraanBolehAngkut } from "@/lib/domain/rute";
 import { parseJsonArray } from "@/lib/domain/konstanta";
+import { kodeTidakTercakup, tersertifikasi } from "@/lib/domain/sertifikasi";
 import { awalHari, hariKey, tambahHari } from "@/lib/waktu";
 
 export async function ambilPermintaanLengkap(id: number) {
@@ -38,6 +39,7 @@ export type OpsiPengelola = {
   wilayah: string;
   lat: number;
   lng: number;
+  tersertifikasi: boolean;
   cocok: boolean;
   alasan: string[];
   rincian: RincianBiaya | null;
@@ -57,6 +59,7 @@ export async function opsiPengelola(params: { asal: Titik; items: { kode: string
   const pengelola = await prisma.pengelola.findMany({
     include: {
       wilayah: true,
+      sertifikasi: { select: { status: true, berlakuSampai: true, kategoriLimbah: true, nomor: true } },
       tarif: { where: { aktif: true }, include: { jenisLimbah: true } },
       kendaraan: { include: { penugasan: { where: { tanggalJemput: { gte: mulai, lt: tambahHari(mulai, 14) }, permintaan: { status: { in: ["DIJADWALKAN"] } } }, include: { permintaan: { include: { items: true } } } } } },
     },
@@ -67,7 +70,12 @@ export async function opsiPengelola(params: { asal: Titik; items: { kode: string
     const tarifMap = Object.fromEntries(pg.tarif.map((t) => [t.jenisLimbah.kode, t.hargaPerKg]));
     const tanpaTarif = kode.filter((k) => tarifMap[k] === undefined);
     if (tanpaTarif.length) alasan.push(`Tidak melayani ${tanpaTarif.join(", ")}`);
-    if (pg.izinBerlakuSampai < now) alasan.push("Izin pengelola kedaluwarsa");
+    const adaSertifikasi = tersertifikasi(pg.sertifikasi, now);
+    if (!adaSertifikasi) alasan.push("Belum memiliki sertifikasi terverifikasi yang masih berlaku");
+    else {
+      const takTercakup = kodeTidakTercakup(kode, pg.sertifikasi, now);
+      if (takTercakup.length) alasan.push(`Sertifikasi tidak mencakup ${takTercakup.join(", ")}`);
+    }
     const kend: (KendaraanCek & { muatan: Map<string, number> })[] = pg.kendaraan.map((k) => {
       const muatan = new Map<string, number>();
       for (const t of k.penugasan) {
@@ -94,6 +102,6 @@ export async function opsiPengelola(params: { asal: Titik; items: { kode: string
           hariKey,
         })
       : null;
-    return { pengelolaId: pg.id, nama: pg.nama, wilayah: pg.wilayah.nama, lat: pg.lat, lng: pg.lng, cocok, alasan, rincian, jarakKm: Math.round(jarakKm * 10) / 10, jadwalTercepat: jt ? jt.toISOString() : null };
+    return { pengelolaId: pg.id, nama: pg.nama, wilayah: pg.wilayah.nama, lat: pg.lat, lng: pg.lng, tersertifikasi: adaSertifikasi, cocok, alasan, rincian, jarakKm: Math.round(jarakKm * 10) / 10, jadwalTercepat: jt ? jt.toISOString() : null };
   });
 }

@@ -5,7 +5,7 @@ import { KEPATUHAN } from "@/config/regulasi";
 import { Badge, Card, CardContent, PageHeader, Stat, TBody, TD, TH, THead, TR, Table, type BadgeVariant } from "@/components/ui";
 import { Toolbar } from "@/components/table/Toolbar";
 import { Pagination } from "@/components/table/Pagination";
-import { LABEL_TIPE_PENGHASIL } from "@/lib/domain/konstanta";
+import { LABEL_TIPE_PENGHASIL, TIPE_PENGHASIL } from "@/lib/domain/konstanta";
 import { berat, persen, tanggal } from "@/lib/format";
 import { paginasi, str } from "@/lib/utils";
 import { PengingatButton } from "./PengingatButton";
@@ -46,7 +46,7 @@ export default async function KepatuhanPage({ searchParams }: { searchParams: Pr
               placeholder="Cari penghasil / kab-kota…"
               filters={[
                 { name: "level", label: "Risiko", options: [{ value: "TINGGI", label: "Tinggi" }, { value: "SEDANG", label: "Sedang" }, { value: "RENDAH", label: "Rendah" }] },
-                { name: "tipe", label: "Tipe", options: [{ value: "INDUSTRI", label: "Industri" }, { value: "RUMAH_SAKIT", label: "Rumah sakit" }] },
+                { name: "tipe", label: "Tipe", options: TIPE_PENGHASIL.map((t) => ({ value: t, label: LABEL_TIPE_PENGHASIL[t] })) },
               ]}
             />
           </div>

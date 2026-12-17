@@ -147,6 +147,7 @@ export const TIPE_NOTIFIKASI = [
   "DOKUMEN_PERSONEL",
   "KAPASITAS_FASILITAS",
   "PENGINGAT_KEPATUHAN",
+  "SERTIFIKASI",
 ] as const;
 export type TipeNotifikasi = (typeof TIPE_NOTIFIKASI)[number];
 export const LABEL_TIPE_NOTIFIKASI: Record<TipeNotifikasi, string> = {
@@ -159,9 +160,22 @@ export const LABEL_TIPE_NOTIFIKASI: Record<TipeNotifikasi, string> = {
   DOKUMEN_PERSONEL: "Dokumen personel/kendaraan",
   KAPASITAS_FASILITAS: "Kapasitas fasilitas",
   PENGINGAT_KEPATUHAN: "Pengingat kepatuhan",
+  SERTIFIKASI: "Sertifikasi",
 };
 
-export const LABEL_TIPE_PENGHASIL: Record<string, string> = { INDUSTRI: "Industri", RUMAH_SAKIT: "Rumah sakit" };
+export const TIPE_PENGHASIL = ["RUMAH_SAKIT", "PUSKESMAS", "KLINIK", "LABORATORIUM", "INDUSTRI", "BENGKEL", "LAINNYA"] as const;
+export type TipePenghasil = (typeof TIPE_PENGHASIL)[number];
+export const LABEL_TIPE_PENGHASIL: Record<string, string> = {
+  RUMAH_SAKIT: "Rumah sakit",
+  PUSKESMAS: "Puskesmas",
+  KLINIK: "Klinik",
+  LABORATORIUM: "Laboratorium",
+  INDUSTRI: "Industri",
+  BENGKEL: "Bengkel",
+  LAINNYA: "Lainnya",
+};
+/** Fasilitas pelayanan kesehatan (dipakai untuk pengelompokan grafik/peta). */
+export const isFasyankes = (tipe: string) => tipe === "RUMAH_SAKIT" || tipe === "PUSKESMAS" || tipe === "KLINIK";
 
 export function parseJsonArray<T = string>(s: string | null | undefined): T[] {
   if (!s) return [];

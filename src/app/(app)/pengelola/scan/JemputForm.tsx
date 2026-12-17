@@ -33,7 +33,7 @@ export function JemputForm({ token, beratDiminta, kemasanDiminta }: { token: str
       <Field label="Catatan (opsional)" htmlFor="cat">
         <Textarea id="cat" name="catatan" rows={2} />
       </Field>
-      <Field label="Foto muatan (opsional, JPG/PNG ≤ 5 MB)" htmlFor="foto">
+      <Field label="Foto muatan (opsional, JPG/PNG ≤ 2 MB)" htmlFor="foto">
         <Input id="foto" name="foto" type="file" accept="image/jpeg,image/png" capture="environment" />
       </Field>
       <SubmitButton className="sm:self-start">

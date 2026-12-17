@@ -6,7 +6,9 @@ import { hitungKinerja } from "@/lib/server/kinerja";
 import { KinerjaPanel } from "@/components/KinerjaPanel";
 import { Badge, Card, CardContent, CardHeader, CardTitle, DL, LinkButton, PageHeader, TBody, TD, TH, THead, TR, Table } from "@/components/ui";
 import { DaftarKarakteristik, KodeLimbah } from "@/components/badges";
-import { LABEL_JENIS_KENDARAAN } from "@/lib/domain/konstanta";
+import { LABEL_JENIS_KENDARAAN, parseJsonArray } from "@/lib/domain/konstanta";
+import { sertifikasiAktif } from "@/lib/domain/sertifikasi";
+import { BadgeContoh, BadgeTersertifikasi, DaftarKategori, labelKegiatan } from "@/components/sertifikasi";
 import { rupiah, tanggal } from "@/lib/format";
 
 export const metadata = { title: "Kartu Kinerja Pengelola" };
@@ -16,9 +18,10 @@ export default async function KartuKinerjaPage({ params }: { params: Promise<{ i
   const { id } = await params;
   const pg = await prisma.pengelola.findUnique({
     where: { id: Number(id) },
-    include: { wilayah: true, tarif: { where: { aktif: true }, include: { jenisLimbah: true }, orderBy: { jenisLimbah: { kode: "asc" } } }, kendaraan: true },
+    include: { wilayah: true, tarif: { where: { aktif: true }, include: { jenisLimbah: true }, orderBy: { jenisLimbah: { kode: "asc" } } }, kendaraan: true, sertifikasi: { orderBy: { berlakuSampai: "desc" } } },
   });
   if (!pg) notFound();
+  const aktif = sertifikasiAktif(pg.sertifikasi);
   const k = (await hitungKinerja([pg.id])).get(pg.id)!;
   return (
     <div className="flex flex-col gap-5">
@@ -41,8 +44,8 @@ export default async function KartuKinerjaPage({ params }: { params: Promise<{ i
               items={[
                 ["Alamat", pg.alamat],
                 ["Kab/kota", pg.wilayah.nama],
-                ["Nomor izin", pg.nomorIzin],
-                ["Izin berlaku", <span key="i">{tanggal(pg.izinBerlakuSampai)} {pg.izinBerlakuSampai > new Date() ? <Badge variant="green">Berlaku</Badge> : <Badge variant="red">Kedaluwarsa</Badge>}</span>],
+                ["Status", aktif.length ? <BadgeTersertifikasi key="s" /> : <Badge key="s" variant="red">Belum tersertifikasi</Badge>],
+                ["Jenis kegiatan", labelKegiatan(parseJsonArray(pg.jenisKegiatan)) || "-"],
                 ["Biaya angkut", `${rupiah(pg.biayaAngkutPerKm)}/km (pergi-pulang)`],
                 ["Biaya minimum", rupiah(pg.biayaMinimum)],
                 ["Armada", pg.kendaraan.map((x) => LABEL_JENIS_KENDARAAN[x.jenis]).join(", ")],
@@ -81,6 +84,41 @@ export default async function KartuKinerjaPage({ params }: { params: Promise<{ i
           </CardContent>
         </Card>
       </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Sertifikasi aktif</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          {aktif.length ? (
+            <Table>
+              <THead>
+                <tr>
+                  <TH>Nomor</TH>
+                  <TH>Kegiatan</TH>
+                  <TH>Kategori limbah</TH>
+                  <TH>Berlaku sampai</TH>
+                </tr>
+              </THead>
+              <TBody>
+                {aktif.map((s) => (
+                  <TR key={s.id}>
+                    <TD className="font-mono text-xs">
+                      {s.nomor} {s.contoh ? <BadgeContoh /> : null}
+                    </TD>
+                    <TD>{labelKegiatan([s.jenisKegiatan])}</TD>
+                    <TD>
+                      <DaftarKategori json={s.kategoriLimbah} />
+                    </TD>
+                    <TD>{tanggal(s.berlakuSampai)}</TD>
+                  </TR>
+                ))}
+              </TBody>
+            </Table>
+          ) : (
+            <p className="px-6 pb-6 text-sm text-muted-foreground">Belum ada sertifikasi terverifikasi yang masih berlaku.</p>
+          )}
+        </CardContent>
+      </Card>
       <KinerjaPanel k={k} />
     </div>
   );

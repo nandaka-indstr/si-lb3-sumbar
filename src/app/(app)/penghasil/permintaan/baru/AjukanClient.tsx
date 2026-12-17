@@ -1,5 +1,6 @@
 "use client";
 
+import { BadgeTersertifikasi } from "@/components/sertifikasi";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Calculator, LoaderCircle, Send, Warehouse } from "lucide-react";
@@ -117,7 +118,9 @@ export function AjukanClient({ stok, awal, pengelolaAwal, tanggalAwal, tanggalMi
                         <input type="radio" name="pg-pilih" checked={pilihPg === o.pengelolaId} onChange={() => setPilihPg(o.pengelolaId)} className="accent-teal-700" aria-label={`Pilih ${o.nama}`} />
                       </td>
                       <td className="px-3 py-2">
-                        <p className="font-medium">{o.nama}</p>
+                        <p className="flex flex-wrap items-center gap-1.5 font-medium">
+                          {o.nama} {o.tersertifikasi ? <BadgeTersertifikasi kecil /> : null}
+                        </p>
                         <p className="text-xs text-muted-foreground">
                           {o.wilayah} {i === 0 ? <Badge variant="green">Termurah</Badge> : null}
                         </p>

@@ -18,6 +18,7 @@ import { manifesDariToken, tokenBaru } from "@/lib/server/qr";
 import { saranPenugasan, validasiPenugasanDb } from "@/lib/server/penugasan";
 import { hitungRuteHari } from "@/lib/server/rute";
 import { simpanUpload } from "@/lib/server/upload";
+import { kodeTidakTercakup } from "@/lib/domain/sertifikasi";
 import { awalHari, dariHariKey, hariKey } from "@/lib/waktu";
 import { berat, jam, persen, tanggal, tanggalWaktu } from "@/lib/format";
 import { pesanError, type HasilAksi } from "@/lib/utils";
@@ -43,6 +44,12 @@ export async function terimaPermintaan(_p: HasilAksi, fd: FormData): Promise<Has
     const s = await sesiAksi("PENGELOLA");
     const p = await permintaanMilik(s.pengelolaId!, Number(fd.get("id")));
     validasiTransisi(p.status, "DITERIMA", "PENGELOLA");
+    const [sert, jenis] = await Promise.all([
+      prisma.sertifikasi.findMany({ where: { pengelolaId: s.pengelolaId! } }),
+      prisma.jenisLimbah.findMany({ where: { id: { in: p.items.map((i) => i.jenisLimbahId) } }, select: { kode: true } }),
+    ]);
+    const takTercakup = kodeTidakTercakup(jenis.map((j) => j.kode), sert);
+    if (takTercakup.length) return { ok: false, pesan: `Tidak bisa menerima: sertifikasi aktif Anda tidak mencakup ${takTercakup.join(", ")}. Perbarui sertifikasi di menu Sertifikasi atau tolak permintaan ini.` };
     const nomor = await nomorManifesBaru();
     await prisma.$transaction([
       prisma.permintaan.update({ where: { id: p.id }, data: { status: "DITERIMA", diterimaAt: new Date() } }),

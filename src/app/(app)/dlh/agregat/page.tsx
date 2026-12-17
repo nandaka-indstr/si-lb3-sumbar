@@ -1,3 +1,4 @@
+import { isFasyankes } from "@/lib/domain/konstanta";
 import { Download, Funnel } from "lucide-react";
 import { wajibDlh } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -41,7 +42,7 @@ export default async function AgregatPage({ searchParams }: { searchParams: Prom
   });
   const perKab = [...jumlahkan(rows, (r) => r.wilayah, (r) => r.beratKg).entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ kab: k, ton: Math.round(v) }));
   const perJenis = [...jumlahkan(rows, (r) => `${r.kode} ${r.nama}`, (r) => r.beratKg).entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => ({ jenis: k.length > 34 ? k.slice(0, 33) + "…" : k, ton: Math.round(v) }));
-  const perTipe = [...jumlahkan(rows, (r) => (r.tipe === "RUMAH_SAKIT" ? "Rumah sakit" : "Industri"), (r) => r.beratKg).entries()].map(([k, v]) => ({ nama: k, nilai: Math.round(v), warna: k === "Rumah sakit" ? "#db2777" : "#2563eb" }));
+  const perTipe = [...jumlahkan(rows, (r) => (isFasyankes(r.tipe) ? "Fasyankes" : "Industri & lainnya"), (r) => r.beratKg).entries()].map(([k, v]) => ({ nama: k, nilai: Math.round(v), warna: k === "Fasyankes" ? "#db2777" : "#2563eb" }));
   const qs = new URLSearchParams(Object.entries({ tahun: String(tahun), bulan: bulan ? String(bulan) : "", wilayah: wilayahId ? String(wilayahId) : "" }).filter(([, v]) => v)).toString();
 
   return (

@@ -138,7 +138,7 @@ export const PENGELOLA: DefPengelola[] = [
 
 export type DefPenghasil = {
   nama: string;
-  tipe: "INDUSTRI" | "RUMAH_SAKIT";
+  tipe: "INDUSTRI" | "RUMAH_SAKIT" | "BENGKEL" | "LAINNYA" | "PUSKESMAS" | "KLINIK" | "LABORATORIUM";
   sektor: string;
   wilayah: string;
   alamat: string;
@@ -156,12 +156,12 @@ export const PENGHASIL: DefPenghasil[] = [
   { nama: "PT Agam Sawit Mandiri", tipe: "INDUSTRI", sektor: "Pabrik kelapa sawit", wilayah: "Kab. Agam", alamat: "Jl. Lubuk Basung–Tiku Km 7, Agam", email: "agamsawit@silb3.test", profil: [["B105d", 700], ["B110d", 60], ["B104d", 90], ["A108d", 120]] },
   { nama: "PT Sawit Ranah Solsel", tipe: "INDUSTRI", sektor: "Pabrik kelapa sawit", wilayah: "Kab. Solok Selatan", alamat: "Jl. Padang Aro–Sangir Km 6, Solok Selatan", email: "sawitsolsel@silb3.test", profil: [["B105d", 750], ["B110d", 60], ["B104d", 100], ["A102d", 20]] },
   { nama: "PT Batubara Kandi Energi", tipe: "INDUSTRI", sektor: "Tambang batu bara", wilayah: "Kota Sawahlunto", alamat: "Jl. Raya Kandi–Talawi, Sawahlunto", email: "batubara@silb3.test", profil: [["B105d", 2000], ["B110d", 200], ["A102d", 80], ["B323-5", 400], ["B107d", 20]] },
-  { nama: "CV Bengkel Siteba Motor", tipe: "INDUSTRI", sektor: "Bengkel/dealer otomotif", wilayah: "Kota Padang", alamat: "Jl. Raya Siteba No. 21, Kota Padang", email: "bengkelsiteba@silb3.test", profil: [["B105d", 600], ["B110d", 80], ["A102d", 60], ["B104d", 40], ["B323-5", 120]] },
-  { nama: "PT Ngarai Motor Utama", tipe: "INDUSTRI", sektor: "Bengkel/dealer otomotif", wilayah: "Kota Bukittinggi", alamat: "Jl. Raya Bukittinggi–Medan No. 12, Bukittinggi", email: "ngaraimotor@silb3.test", profil: [["B105d", 500], ["B110d", 60], ["A102d", 50], ["B323-5", 100]] },
+  { nama: "CV Bengkel Siteba Motor", tipe: "BENGKEL", sektor: "Bengkel/dealer otomotif", wilayah: "Kota Padang", alamat: "Jl. Raya Siteba No. 21, Kota Padang", email: "bengkelsiteba@silb3.test", profil: [["B105d", 600], ["B110d", 80], ["A102d", 60], ["B104d", 40], ["B323-5", 120]] },
+  { nama: "PT Ngarai Motor Utama", tipe: "BENGKEL", sektor: "Bengkel/dealer otomotif", wilayah: "Kota Bukittinggi", alamat: "Jl. Raya Bukittinggi–Medan No. 12, Bukittinggi", email: "ngaraimotor@silb3.test", profil: [["B105d", 500], ["B110d", 60], ["A102d", 50], ["B323-5", 100]] },
   { nama: "CV Percetakan Pagi Cerah", tipe: "INDUSTRI", sektor: "Percetakan", wilayah: "Kota Padang", alamat: "Jl. Veteran No. 77, Kota Padang", email: "percetakan@silb3.test", profil: [["B353-1", 40], ["B104d", 80], ["B110d", 30], ["B107d", 10]] },
   { nama: "PT Minuman Segar Lubuk Alung", tipe: "INDUSTRI", sektor: "Industri makanan-minuman", wilayah: "Kab. Padang Pariaman", alamat: "Jl. Raya Lubuk Alung Km 2, Padang Pariaman", email: "minuman@silb3.test", profil: [["B105d", 300], ["B104d", 200], ["B107d", 15], ["B110d", 30]] },
   { nama: "PT Pangan Galamai Payakumbuh", tipe: "INDUSTRI", sektor: "Industri makanan-minuman", wilayah: "Kota Payakumbuh", alamat: "Jl. Soekarno–Hatta No. 140, Payakumbuh", email: "galamai@silb3.test", profil: [["B105d", 1550], ["B104d", 150], ["B110d", 25]], masalah: "JARANG" },
-  { nama: "Hotel Puncak Ngarai Indah", tipe: "INDUSTRI", sektor: "Hotel", wilayah: "Kota Bukittinggi", alamat: "Jl. Panorama No. 9, Bukittinggi", email: "hotel@silb3.test", profil: [["B107d", 15], ["B353-1", 10], ["B104d", 30], ["B105d", 40]], masalah: "TIDAK_PERNAH" },
+  { nama: "Hotel Puncak Ngarai Indah", tipe: "LAINNYA", sektor: "Hotel", wilayah: "Kota Bukittinggi", alamat: "Jl. Panorama No. 9, Bukittinggi", email: "hotel@silb3.test", profil: [["B107d", 15], ["B353-1", 10], ["B104d", 30], ["B105d", 40]], masalah: "TIDAK_PERNAH" },
   { nama: "PT Dermaga Bahari Logistik", tipe: "INDUSTRI", sektor: "Pelabuhan/logistik", wilayah: "Kota Padang", alamat: "Jl. Raya Teluk Bayur No. 5, Kota Padang", email: "logistik@silb3.test", profil: [["B105d", 1200], ["B110d", 150], ["A102d", 50], ["B104d", 100], ["B323-5", 200]] },
   { nama: "PT Kayu Olahan Talang Jaya", tipe: "INDUSTRI", sektor: "Pengolahan kayu", wilayah: "Kab. Solok", alamat: "Jl. Raya Solok–Padang Km 14, Kab. Solok", email: "kayu@silb3.test", profil: [["B105d", 300], ["B110d", 40], ["B104d", 60]], masalah: "TIDAK_PERNAH" },
   { nama: "RSU Bunda Minang", tipe: "RUMAH_SAKIT", sektor: "Rumah sakit umum", wilayah: "Kota Bukittinggi", alamat: "Jl. Dr. A. Rivai No. 30, Bukittinggi", email: "rs@silb3.test", profil: [["A337-1", 450], ["A337-2", 20], ["A337-3", 10], ["B337-2", 150], ["A337-5", 2]] },

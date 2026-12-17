@@ -54,12 +54,13 @@ export default async function CariPage({ searchParams }: { searchParams: Promise
       orderSelesai: k?.orderSelesai ?? 0,
       tonaseKg: k?.tonaseKg ?? 0,
       leadTimeJam: k?.leadTimeJam ?? 0,
+      tersertifikasi: o.tersertifikasi,
     };
   });
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader judul="Pencarian & Pencocokan Pengelola" kode="P1" deskripsi="Filter berdasarkan jenis limbah, lokasi, dan biaya; peringkat dihitung dengan metode SAW (Simple Additive Weighting)." />
+      <PageHeader judul="Pencarian & Pencocokan Pengelola" kode="P1" deskripsi="Hanya pengelola bersertifikasi terverifikasi yang mencakup kategori limbah Anda yang bisa dipilih. Peringkat dihitung dengan metode SAW (Simple Additive Weighting)." />
       <Card>
         <CardHeader>
           <CardTitle>Filter</CardTitle>

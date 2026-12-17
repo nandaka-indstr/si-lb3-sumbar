@@ -105,7 +105,7 @@ export default async function DetailPersonel({ params }: { params: Promise<{ id:
             <Field label="Berlaku sampai" htmlFor="berlakuSampai">
               <Input id="berlakuSampai" name="berlakuSampai" type="date" required />
             </Field>
-            <Field label="File (PDF/JPG/PNG, ≤ 5 MB)" htmlFor="file">
+            <Field label="File (PDF/JPG/PNG, ≤ 2 MB)" htmlFor="file">
               <Input id="file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png" />
             </Field>
             <div className="flex items-end">

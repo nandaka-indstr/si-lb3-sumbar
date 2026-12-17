@@ -6,6 +6,7 @@ import { QrGambar } from "@/components/qr/QrGambar";
 import { LABEL_KARAKTERISTIK, LABEL_KONDISI, LABEL_STATUS_MANIFES, LABEL_JENIS_KENDARAAN, parseJsonArray, type Karakteristik, type StatusManifes } from "@/lib/domain/konstanta";
 import { berat, tanggal, tanggalWaktu } from "@/lib/format";
 import { CetakButton } from "./CetakButton";
+import { sertifikasiAktif } from "@/lib/domain/sertifikasi";
 
 export const metadata = { title: "Cetak Manifes" };
 
@@ -32,6 +33,7 @@ export default async function CetakManifes({ params }: { params: Promise<{ id: s
   const st1 = p.serahTerima.find((x) => x.tahap === "PENJEMPUTAN");
   const st2 = p.serahTerima.find((x) => x.tahap === "PENERIMAAN");
   const t = p.penugasan;
+  const sertAktif = sertifikasiAktif(await prisma.sertifikasi.findMany({ where: { pengelolaId: p.pengelolaId } }));
 
   return (
     <div className="mx-auto max-w-3xl bg-white p-8 text-slate-900 print:p-0">
@@ -60,7 +62,7 @@ export default async function CetakManifes({ params }: { params: Promise<{ id: s
           </Kotak>
           <Kotak judul="2. Pengangkut (Pengelola)">
             <p className="font-semibold">{p.pengelola.nama}</p>
-            <p>Izin: {p.pengelola.nomorIzin}</p>
+            <p>Sertifikat: {sertAktif.map((x) => x.nomor).join(", ") || "-"}</p>
             <p>Kendaraan: {t ? `${t.kendaraan.nopol} (${LABEL_JENIS_KENDARAAN[t.kendaraan.jenis]})` : "-"}</p>
             <p>Pengemudi: {t?.pengemudi.nama ?? "-"}</p>
           </Kotak>

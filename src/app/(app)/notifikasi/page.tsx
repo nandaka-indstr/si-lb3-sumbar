@@ -13,6 +13,7 @@ import { tandaiDibaca, tandaiSemuaDibaca } from "@/app/actions/notifikasi";
 export const metadata = { title: "Notifikasi" };
 
 const WARNA: Record<TipeNotifikasi, BadgeVariant> = {
+  SERTIFIKASI: "green",
   JADWAL_PENJEMPUTAN: "blue",
   KETERLAMBATAN: "orange",
   KETIDAKSESUAIAN_DATA: "red",
