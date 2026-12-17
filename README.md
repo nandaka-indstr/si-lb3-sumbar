@@ -1,48 +1,82 @@
-﻿# SI-LB3 Sumbar — Prototipe
+# SI-LB3 Sumbar — Prototipe
 
 **Sistem Informasi Pengelolaan dan Pengangkutan Limbah B3 Terintegrasi (Sumatera Barat)**
-Prototipe tugas kuliah Teknik Industri, Universitas Andalas. Berjalan sepenuhnya di `localhost`.
+Prototipe tugas kuliah Teknik Industri, Universitas Andalas. Bisa dijalankan di `localhost` maupun online (Vercel + Neon).
 
 > **PROTOTIPE — DATA DUMMY.** Lokasi & wilayah nyata, tetapi seluruh nama perusahaan, rumah sakit, pengelola, dan orang **fiktif**. Tarif adalah **angka ilustratif, bukan harga pasar**.
 
-Stack: Next.js 16 (App Router) + TypeScript · Tailwind CSS 4 + komponen bergaya shadcn/ui · Prisma 6 + SQLite · Leaflet/react-leaflet (tile OpenStreetMap) · Recharts (termasuk Sankey) · `qrcode` + `html5-qrcode` · JWT (`jose`) di cookie httpOnly + `bcryptjs` · `zod` · `@faker-js/faker` (id_ID, seed tetap) · `vitest`.
+Stack: Next.js 16 (App Router) + TypeScript · Tailwind CSS 4 + komponen bergaya shadcn/ui · Prisma 6 + PostgreSQL (Neon) · Leaflet/react-leaflet (tile OpenStreetMap) · Recharts (termasuk Sankey) · `qrcode` + `html5-qrcode` · JWT (`jose`) di cookie httpOnly + `bcryptjs` · `zod` · `@faker-js/faker` (id_ID, seed tetap) · `vitest`.
 
 ---
 
-## 1. Prasyarat & cara menjalankan
+## 1. Menjalankan, deploy ulang, dan variabel lingkungan
 
-- **Node.js LTS ≥ 20** (diuji dengan Node 26). Tidak perlu server database, API key, atau layanan berbayar. Satu-satunya akses internet: tile peta OpenStreetMap.
+Database memakai **PostgreSQL (Neon)**, baik untuk versi online maupun lokal. Untuk lokal, paling mudah memakai *branch* Neon terpisah (mis. `dev`) supaya data online tidak ikut berubah.
 
-```bash
-npm install          # juga menjalankan `prisma generate`
-npm run db:reset     # drop + migrate + seed (data relatif terhadap waktu sekarang)
-npm run dev          # http://localhost:3000
+### a. Menjalankan di komputer sendiri
+
+Prasyarat: Node.js LTS ≥ 20 dan sebuah database Postgres (branch Neon atau Postgres lokal).
+
+```powershell
+cd D:\proyek\si-lb3-sumbar
+npm.cmd install                 # juga menjalankan prisma generate
+copy .env.example .env          # lalu isi DATABASE_URL, DIRECT_URL, AUTH_SECRET, QR_SECRET
+npm.cmd run db:deploy           # buat tabel (prisma migrate deploy)
+npm.cmd run db:seed             # isi data contoh (lihat catatan seed di bawah)
+npm.cmd run dev                 # buka http://localhost:3000
 ```
 
-Di **Windows** perintahnya sama (PowerShell atau CMD). Semua npm script lintas platform, tidak ada script bash.
+> PowerShell memblokir `npm.ps1`, jadi pakai `npm.cmd` / `npx.cmd`. File `.npmrc` mengarahkan cache npm ke `D:\npm-cache` (drive C: penuh); hapus baris itu bila tidak perlu.
 
-> **Windows — "running scripts is disabled on this system"**: PowerShell memblokir `npm.ps1`. Pakai `npm.cmd` (mis. `npm.cmd install`, `npm.cmd run dev`) atau jalankan dari CMD.
->
-> **Cache npm**: file `.npmrc` di proyek ini mengarahkan cache npm ke `D:\npm-cache` (drive C: penuh di komputer pengembang). Hapus/ubah baris itu bila tidak diperlukan.
+### b. Deploy ulang (Vercel)
+
+Proyek Vercel terhubung ke repo GitHub. Setiap `git push` ke branch `main` otomatis di-deploy ulang. Vercel menjalankan script `vercel-build`:
+`prisma generate && prisma migrate deploy && next build`, jadi perubahan skema (folder `prisma/migrations`) ikut diterapkan ke database Neon.
+
+```powershell
+git add -A
+git commit -m "pesan perubahan"
+git push
+```
+
+### c. Mengisi ulang / reset data demo di database online
+
+Seed **menghapus seluruh data** (termasuk akun yang didaftarkan lewat web) lalu mengisi data contoh. Untuk database online seed menolak berjalan kecuali diberi konfirmasi dan kata sandi demo yang kuat:
+
+```powershell
+$env:DATABASE_URL="<URL Neon pooled>"; $env:SEED_KONFIRMASI="hapus-semua"; $env:SEED_PASSWORD="<kata sandi demo>"; npm.cmd run db:seed
+```
+
+Data seed dibuat relatif terhadap waktu seed dijalankan; jalankan ulang sesaat sebelum presentasi supaya stok "hampir lewat batas", truk "dalam perjalanan", dll. tetap aktual.
+
+### d. Variabel lingkungan
+
+| Nama | Wajib | Keterangan |
+|---|---|---|
+| `DATABASE_URL` | ya | URL Postgres. Di Neon pakai koneksi **pooled** (host berisi `-pooler`). |
+| `DIRECT_URL` | ya | URL Postgres **langsung** (host tanpa `-pooler`), dipakai untuk migrasi. |
+| `AUTH_SECRET` | ya | String acak ≥ 32 karakter untuk menandatangani sesi. Aplikasi menolak berjalan di production tanpa ini. |
+| `QR_SECRET` | ya | String acak ≥ 32 karakter (berbeda) untuk token QR serah terima. |
+| `APP_URL` | ya | Alamat publik, mis. `https://si-lb3-sumbar.vercel.app` (dipakai di QR code). |
+| `SIMULASI_KECEPATAN` | tidak | Percepatan simulasi GPS, default `20`. |
+| `SEED_PASSWORD`, `SEED_KONFIRMASI` | hanya saat seed | Lihat bagian c. Tidak perlu diisi di Vercel. |
+
+Contoh lengkap ada di `.env.example`. File `.env` tidak pernah di-commit.
 
 | Script | Fungsi |
 |---|---|
 | `npm run dev` | Jalankan app di http://localhost:3000 |
-| `npm run db:reset` | Drop + migrate + seed ulang |
-| `npm run db:seed` | Seed saja (seed juga mengosongkan seluruh tabel lebih dulu) |
-| `npm test` | Unit test logika inti (vitest) |
-| `npm run lint` / `npm run build` | Lint & build produksi |
-
-Konfigurasi ada di `.env` (sudah disertakan untuk dev; contoh di `.env.example`):
-`DATABASE_URL`, `AUTH_SECRET`, `QR_SECRET` (HMAC token QR), `APP_URL`, `SIMULASI_KECEPATAN` (default 20 → 1 menit nyata = 20 menit simulasi).
-
-> Tips demo: data seed dibuat relatif terhadap waktu `db:reset`/`db:seed` dijalankan. Jalankan ulang seed sesaat sebelum presentasi agar stok "sisa < 24 jam", order "dalam perjalanan", dll. tetap aktual.
+| `npm run db:deploy` | Terapkan migrasi ke database |
+| `npm run db:seed` | Kosongkan database lalu isi data contoh |
+| `npm test` / `npm run lint` / `npm run build` | Unit test, lint, build produksi |
 
 ---
 
 ## 2. Akun semua aktor
 
-Masuk lewat `http://localhost:3000/login` dengan mengetik **email** dan **password** di bawah ini. **Semua akun memakai password `demo123`.**
+Masuk lewat halaman `/login` dengan mengetik **email** dan **password** di bawah ini. Di lokal **semua akun memakai password `demo123`**. Di versi online password demo diatur lewat `SEED_PASSWORD` saat seed (lihat bagian 1c) dan diberikan terpisah kepada penguji.
+
+Akun penghasil dan pengelola baru juga bisa dibuat sendiri lewat **Daftar** (`/daftar`). Pengelola baru wajib mengisi minimal satu sertifikasi; perusahaannya baru muncul di pencarian penghasil dan di daftar publik setelah DLH memverifikasi sertifikasi itu (menu **Verifikasi Sertifikasi**).
 
 ### Akun utama (dipakai di skenario demo)
 
@@ -209,14 +243,13 @@ Logika bisnis (fungsi murni, ter-unit-test) ada di `src/lib/domain/`: `biaya.ts`
 - Satu perjalanan = satu order (struktur data sudah mendukung banyak order per perjalanan).
 - Autentikasi sederhana (JWT 12 jam), tanpa reset password / manajemen pengguna.
 
-## 8. Pindah database ke MySQL / PostgreSQL
+## 8. Keamanan versi online
 
-1. Ubah `provider` di `prisma/schema.prisma` menjadi `"postgresql"` atau `"mysql"`.
-2. Ubah `DATABASE_URL` di `.env`, mis. `postgresql://user:pass@localhost:5432/silb3` atau `mysql://user:pass@localhost:3306/silb3`.
-3. Hapus folder `prisma/migrations` (berisi SQL khusus SQLite), lalu buat migrasi baru: `npx prisma migrate dev --name init`.
-4. `npm run db:seed`.
-
-Tidak ada perubahan kode aplikasi yang diperlukan (tidak memakai fitur khusus SQLite).
+- Kata sandi di-hash dengan bcrypt; sesi berupa JWT di cookie `httpOnly`, `SameSite=Lax`, dan `Secure` di production.
+- Semua input divalidasi di server (zod); email unik; setiap peran hanya bisa membuka halamannya sendiri (`src/proxy.ts` + pemeriksaan di setiap aksi).
+- Batas percobaan: 5 kali gagal masuk per email / 30 per IP dalam 15 menit; 5 pendaftaran per IP per jam.
+- Berkas unggahan (maks. 2 MB, PDF/JPG/PNG/WebP) dicek isinya, disimpan di database, dan hanya bisa dibuka pengguna yang sudah masuk.
+- Akun DLH tidak bisa didaftarkan lewat web; hanya dibuat lewat seed.
 
 ---
 
@@ -227,7 +260,8 @@ prisma/              schema.prisma, migrations/, seed.ts, seed-data.ts
 src/config/          regulasi.ts (batas simpan, toleransi, ambang kapasitas, dll.)
 src/lib/domain/      fungsi murni + domain.test.ts
 src/lib/server/      akses DB: notifikasi, pemeriksaan (tick), perjalanan (GPS), rute, kinerja, dll.
-src/app/(auth)/      login
+src/app/(auth)/      login, daftar
+src/app/page.tsx     halaman utama edukasi + daftar pengelola tersertifikasi
 src/app/(app)/       penghasil/, pengelola/, dlh/, notifikasi/, referensi-aturan/, scan/[token]
 src/app/api/         tick, tracking, armada, files, ekspor CSV, notifikasi
 src/app/manifes/     halaman cetak manifes

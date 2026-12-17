@@ -4,7 +4,10 @@ import { buatQrToken, verifikasiQrToken } from "@/lib/domain/qrToken";
 import { ekstrakToken } from "@/lib/domain/qrUrl";
 
 export function qrSecret() {
-  return process.env.QR_SECRET ?? "silb3-dev-qr";
+  const s = process.env.QR_SECRET;
+  if (s && s.length >= 32) return s;
+  if (process.env.NODE_ENV === "production") throw new Error("QR_SECRET wajib diisi (minimal 32 karakter) di environment production.");
+  return s || "silb3-dev-qr";
 }
 export function tokenBaru() {
   return buatQrToken(qrSecret());

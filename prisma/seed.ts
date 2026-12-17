@@ -86,8 +86,24 @@ function noHp() {
   return `08${ri(11, 13)}${String(ri(10000000, 99999999))}`;
 }
 
+const DB_URL = process.env.DATABASE_URL ?? "";
+/** Database selain Postgres di komputer sendiri (localhost) dianggap online dan dilindungi. */
+const DB_ONLINE = DB_URL.startsWith("postgres") && !/@(localhost|127\.0\.0\.1)[:/]/.test(DB_URL);
+/** Kata sandi semua akun demo. Online: wajib diatur lewat SEED_PASSWORD (min 10 karakter). */
+const SANDI_DEMO = process.env.SEED_PASSWORD || "demo123";
+
 async function main() {
-  console.log("Membersihkan databaseâ€¦");
+  if (DB_ONLINE) {
+    if (process.env.SEED_KONFIRMASI !== "hapus-semua") {
+      console.error("Seed akan MENGHAPUS SELURUH data di database online. Jalankan dengan SEED_KONFIRMASI=hapus-semua bila yakin.");
+      process.exit(1);
+    }
+    if (SANDI_DEMO.length < 10 || SANDI_DEMO === "demo123") {
+      console.error("Untuk database online, isi SEED_PASSWORD dengan kata sandi demo minimal 10 karakter.");
+      process.exit(1);
+    }
+  }
+  console.log("Membersihkan database…");
   await bersihkan();
 
   // ---------- Wilayah ----------
@@ -189,7 +205,7 @@ async function main() {
         docs.push({ jenis: chance(0.5) ? "SIM_B2_UMUM" : "SIM_B1_UMUM", sampai: id === 1 && idx === 3 ? ago(-18) : ago(-ri(200, 1500)) });
         docs.push({ jenis: "SERTIFIKAT_PENGANGKUTAN_B3", sampai: id === 3 && idx === 1 ? ago(-9) : ago(-ri(200, 1000)) });
       } else if (id === 1 && idx === 4) {
-        docs.push({ jenis: "SERTIFIKAT_PENGANGKUTAN_B3", sampai: ago(20) }); // kedaluwarsa â†’ tidak bisa ditugaskan
+        docs.push({ jenis: "SERTIFIKAT_PENGANGKUTAN_B3", sampai: ago(20) }); // kedaluwarsa → tidak bisa ditugaskan
       } else {
         docs.push({ jenis: "SERTIFIKAT_PENGANGKUTAN_B3", sampai: ago(-ri(200, 1000)) });
         docs.push({ jenis: "SERTIFIKAT_TANGGAP_DARURAT", sampai: id === 1 && idx === 2 ? ago(-25) : id === 5 && idx === 1 ? ago(45) : ago(-ri(200, 1000)) });
@@ -266,7 +282,7 @@ async function main() {
   );
 
   // ---------- Users ----------
-  const hash = await bcrypt.hash("demo123", 10);
+  const hash = await bcrypt.hash(SANDI_DEMO, 10);
   const users: any[] = [];
   let uId = 0;
   const addUser = (email: string, nama: string, peran: string, extra: any = {}) => {
@@ -500,7 +516,7 @@ async function main() {
     }
   }
 
-  // Sesuaikan utilisasi awal fasilitas (Â±65% Padang, Â±88% Solok)
+  // Sesuaikan utilisasi awal fasilitas (±65% Padang, ±88% Solok)
   for (const area of semuaArea) {
     const target = area.kapasitasKg * area.target;
     const aktif = batch.filter((b) => b.areaId === area.id && b.status !== "SELESAI").sort((a, b) => a.tanggalPenerimaan - b.tanggalPenerimaan);
@@ -727,7 +743,7 @@ async function main() {
   buatStok(17, { kode: "A337-1", berat: 28 }, plus(NOW, -30 * JAM), "TERSIMPAN", { pendingin: false, timbulan: 15, catatan: "Ruang rawat inap, belum masuk cold storage" });
   buatStok(17, { kode: "A337-1", berat: 210 }, ago(20), "TERSIMPAN", { pendingin: true, timbulan: 15 });
   buatStok(17, { kode: "A337-2", berat: 18 }, ago(30), "TERSIMPAN", { timbulan: 0.6 });
-  // Penghasil lain: 1â€“2 item tersimpan
+  // Penghasil lain: 1–2 item tersimpan
   for (const ph of penghasil) {
     if (ph.id === 1 || ph.id === 17) continue;
     const n = ri(1, 2);
