@@ -72,7 +72,7 @@ export default async function CariPage({ searchParams }: { searchParams: Promise
               <div className="mt-2 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                 {jenis.map((j) => (
                   <label key={j.id} className="flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1.5 text-sm hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary-50">
-                    <input type="checkbox" name="jenis" value={j.kode} defaultChecked={dipilih.includes(j.kode)} className="accent-teal-700" />
+                    <input type="checkbox" name="jenis" value={j.kode} defaultChecked={dipilih.includes(j.kode)} className="accent-primary" />
                     <span className="font-mono text-xs font-semibold">{j.kode}</span>
                     <span className="truncate">{j.nama}</span>
                   </label>

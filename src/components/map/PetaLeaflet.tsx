@@ -75,7 +75,7 @@ export default function PetaLeaflet({ markers = [], garis = [], center = [-0.74,
         {fit ? <FitBounds titik={semuaTitik} kunci={fitKey ?? String(semuaTitik.length)} /> : null}
       </MapContainer>
       {legenda?.length ? (
-        <div className="pointer-events-none absolute right-2 bottom-2 z-[500] rounded-md bg-white/95 px-2 py-1.5 text-[11px] shadow">
+        <div className="pointer-events-none absolute right-2 bottom-2 z-[500] rounded-md bg-card/95 px-2 py-1.5 text-[11px] shadow">
           {legenda.map((l) => (
             <div key={l.label} className="flex items-center gap-1.5">
               <span className="inline-block size-2.5 rounded-full" style={{ background: l.warna }} />

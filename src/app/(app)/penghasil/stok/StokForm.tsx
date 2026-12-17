@@ -66,7 +66,7 @@ export function StokForm({ jenis, defaultTanggal }: { jenis: Jenis[]; defaultTan
       </Field>
       <div className="flex items-end pb-1">
         <label className="flex cursor-pointer items-center gap-2 text-sm">
-          <input type="checkbox" name="disimpanDiPendingin" checked={pendingin} onChange={(e) => setPendingin(e.target.checked)} className="size-4 accent-teal-700" />
+          <input type="checkbox" name="disimpanDiPendingin" checked={pendingin} onChange={(e) => setPendingin(e.target.checked)} className="size-4 accent-primary" />
           <Snowflake className="size-4 text-sky-600" /> Disimpan di pendingin ≤ 0°C
         </label>
       </div>

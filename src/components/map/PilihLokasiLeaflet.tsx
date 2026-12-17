@@ -24,7 +24,7 @@ export default function PilihLokasiLeaflet({ titik, pusat, zoom, onPilih }: { ti
       <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="&copy; OpenStreetMap" />
       <Klik onPilih={onPilih} />
       <Ikuti pusat={pusat} zoom={zoom} />
-      {titik ? <CircleMarker center={[titik.lat, titik.lng]} radius={10} pathOptions={{ color: "#fff", weight: 3, fillColor: "#0d9488", fillOpacity: 1 }} /> : null}
+      {titik ? <CircleMarker center={[titik.lat, titik.lng]} radius={10} pathOptions={{ color: "#fff", weight: 3, fillColor: "#3ddc97", fillOpacity: 1 }} /> : null}
     </MapContainer>
   );
 }

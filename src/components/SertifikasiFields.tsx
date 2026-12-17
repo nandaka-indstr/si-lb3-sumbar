@@ -38,8 +38,8 @@ export function SertifikasiFields({ prefix = "", awal, dokumenWajib = true }: { 
         <legend className="mb-2 text-sm font-semibold text-slate-700">Kategori limbah yang dicakup (boleh lebih dari satu)</legend>
         <div className="grid gap-1.5 sm:grid-cols-2">
           {KATEGORI_LIMBAH.map((k) => (
-            <label key={k} className="flex cursor-pointer items-center gap-2 rounded-xl border bg-white/80 px-3 py-2 text-sm hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary-50">
-              <input type="checkbox" name={id("kategoriLimbah")} value={k} defaultChecked={kat.includes(k)} className="accent-teal-700" />
+            <label key={k} className="flex cursor-pointer items-center gap-2 rounded-xl border bg-card/80 px-3 py-2 text-sm hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary-50">
+              <input type="checkbox" name={id("kategoriLimbah")} value={k} defaultChecked={kat.includes(k)} className="accent-primary" />
               {LABEL_KATEGORI[k]}
             </label>
           ))}

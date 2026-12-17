@@ -120,7 +120,7 @@ export default async function SertifikasiPengelolaPage({ searchParams }: { searc
                 <Plus /> {edit ? "Simpan & ajukan ulang" : "Ajukan sertifikasi"}
               </SubmitButton>
               {edit ? (
-                <Link href="/pengelola/sertifikasi" className="inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold ring-1 ring-border hover:bg-white">
+                <Link href="/pengelola/sertifikasi" className="inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold ring-1 ring-border hover:bg-surface">
                   Batal
                 </Link>
               ) : null}

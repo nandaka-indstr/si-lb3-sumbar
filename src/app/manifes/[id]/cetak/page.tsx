@@ -36,7 +36,7 @@ export default async function CetakManifes({ params }: { params: Promise<{ id: s
   const sertAktif = sertifikasiAktif(await prisma.sertifikasi.findMany({ where: { pengelolaId: p.pengelolaId } }));
 
   return (
-    <div className="mx-auto max-w-3xl bg-white p-8 text-slate-900 print:p-0">
+    <div className="mx-auto max-w-3xl bg-card p-8 text-slate-900 print:p-0">
       <div className="no-print mb-4 flex justify-between">
         <span className="rounded bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900">PROTOTIPE — DATA DUMMY</span>
         <CetakButton />

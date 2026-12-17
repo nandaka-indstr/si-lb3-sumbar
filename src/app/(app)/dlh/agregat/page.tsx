@@ -52,7 +52,7 @@ export default async function AgregatPage({ searchParams }: { searchParams: Prom
         kode="D3"
         deskripsi="Berdasarkan limbah yang diterima & diverifikasi di fasilitas DLH (berat aktual)."
         aksi={
-          <a href={`/api/dlh/agregat.csv?${qs}`} className="inline-flex h-9 items-center gap-2 rounded-md border bg-white px-4 text-sm font-medium hover:bg-muted">
+          <a href={`/api/dlh/agregat.csv?${qs}`} className="inline-flex h-9 items-center gap-2 rounded-md border bg-card px-4 text-sm font-medium hover:bg-muted">
             <Download className="size-4" /> Ekspor CSV
           </a>
         }

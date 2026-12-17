@@ -74,7 +74,7 @@ export default async function KendaraanPage({ searchParams }: { searchParams: Pr
               <div className="grid gap-1 sm:grid-cols-3 lg:grid-cols-5">
                 {jenis.map((j) => (
                   <label key={j.id} className="flex items-center gap-2 text-xs">
-                    <input type="checkbox" name="jenisLimbahDiizinkan" value={j.kode} defaultChecked={izinEdit.includes(j.kode)} className="accent-teal-700" />
+                    <input type="checkbox" name="jenisLimbahDiizinkan" value={j.kode} defaultChecked={izinEdit.includes(j.kode)} className="accent-primary" />
                     <span className="font-mono font-semibold">{j.kode}</span> <span className="truncate">{j.nama}</span>
                   </label>
                 ))}

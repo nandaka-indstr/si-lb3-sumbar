@@ -80,7 +80,7 @@ export function TrackingPanel({ permintaanId, statusAwal }: { permintaanId: numb
       popup: [d.kendaraan.nopol, d.kendaraan.jenis, d.pengemudi ? `Pengemudi: ${d.pengemudi.nama}` : ""].filter(Boolean),
     });
   const garis: GarisPeta[] = [];
-  if (d.rute) garis.push({ id: "rute", titik: d.rute, warna: "#64748b", tebal: 3, putus: true, opasitas: 0.7, label: "Rute rencana" });
+  if (d.rute) garis.push({ id: "rute", titik: d.rute, warna: "#8d969f", tebal: 3, putus: true, opasitas: 0.7, label: "Rute rencana" });
   if (d.jejak && d.jejak.length > 1) garis.push({ id: "jejak", titik: d.posisi ? [...d.jejak, [d.posisi.lat, d.posisi.lng]] : d.jejak, warna: WARNA_PETA.pengelola, tebal: 4, label: "Jejak tercatat" });
 
   return (

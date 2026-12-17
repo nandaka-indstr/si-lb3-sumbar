@@ -1,26 +1,199 @@
 @import "tailwindcss";
 
+/*
+ * Tema gelap "charcoal" (terinspirasi template dashboard gelap) dengan palet sendiri:
+ * dasar arang, aksen hijau mint (lingkungan), aksen kedua kuning-amber.
+ */
 @theme {
-  --color-primary: #0d9488;
-  --color-primary-foreground: #ffffff;
-  --color-primary-50: #effdf9;
-  --color-primary-100: #cdfaee;
-  --color-primary-600: #0d9488;
-  --color-primary-700: #0f766e;
-  --color-primary-800: #115e59;
-  --color-primary-900: #134e4a;
-  --color-accent: #7c3aed;
-  --color-muted: #f1f5f4;
-  --color-muted-foreground: #64748b;
-  --color-border: #e3ebe8;
-  --color-background: #f6faf8;
-  --color-foreground: #0f1f1c;
-  --color-card: #ffffff;
-  --color-destructive: #e11d48;
+  --color-primary: #3ddc97;
+  --color-primary-foreground: #04130c;
+  --color-primary-50: color-mix(in oklab, #3ddc97 10%, #15181b);
+  --color-primary-100: color-mix(in oklab, #3ddc97 20%, #15181b);
+  --color-primary-600: #3ddc97;
+  --color-primary-700: #6fe7b3;
+  --color-primary-800: #a5f0cf;
+  --color-primary-900: #d3f8e7;
+  --color-accent: #f5b544;
+  --color-surface: #1c2024;
+  --color-muted: #1c2024;
+  --color-muted-foreground: #8d969f;
+  --color-border: #262b31;
+  --color-background: #0d0f11;
+  --color-foreground: #e9edf0;
+  --color-card: #15181b;
+  --color-destructive: #f43f5e;
   --font-sans: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Palet bawaan Tailwind dibalik untuk latar gelap (dibuat otomatis dari theme.css). */
+  --color-slate-50: #1a1d21;
+  --color-slate-100: #202429;
+  --color-slate-200: #2a2f35;
+  --color-slate-300: #3a4047;
+  --color-slate-400: #6f7882;
+  --color-slate-500: #8d969f;
+  --color-slate-600: #aab2ba;
+  --color-slate-700: #c7cdd3;
+  --color-slate-800: #dde1e5;
+  --color-slate-900: #eceff1;
+  --color-slate-950: #f6f7f8;
+  --color-gray-50: #1a1d21;
+  --color-gray-100: #202429;
+  --color-gray-200: #2a2f35;
+  --color-gray-300: #3a4047;
+  --color-gray-400: #6f7882;
+  --color-gray-500: #8d969f;
+  --color-gray-600: #aab2ba;
+  --color-gray-700: #c7cdd3;
+  --color-gray-800: #dde1e5;
+  --color-gray-900: #eceff1;
+  --color-gray-950: #f6f7f8;
+  --color-zinc-50: #1a1d21;
+  --color-zinc-100: #202429;
+  --color-zinc-200: #2a2f35;
+  --color-zinc-300: #3a4047;
+  --color-zinc-400: #6f7882;
+  --color-zinc-500: #8d969f;
+  --color-zinc-600: #aab2ba;
+  --color-zinc-700: #c7cdd3;
+  --color-zinc-800: #dde1e5;
+  --color-zinc-900: #eceff1;
+  --color-zinc-950: #f6f7f8;
+  --color-neutral-50: #1a1d21;
+  --color-neutral-100: #202429;
+  --color-neutral-200: #2a2f35;
+  --color-neutral-300: #3a4047;
+  --color-neutral-400: #6f7882;
+  --color-neutral-500: #8d969f;
+  --color-neutral-600: #aab2ba;
+  --color-neutral-700: #c7cdd3;
+  --color-neutral-800: #dde1e5;
+  --color-neutral-900: #eceff1;
+  --color-neutral-950: #f6f7f8;
+  --color-red-50: color-mix(in oklab, oklch(63.7% 0.237 25.331) 10%, #15181b);
+  --color-red-100: color-mix(in oklab, oklch(63.7% 0.237 25.331) 18%, #15181b);
+  --color-red-200: color-mix(in oklab, oklch(63.7% 0.237 25.331) 32%, #15181b);
+  --color-red-700: oklch(80.8% 0.114 19.571);
+  --color-red-800: oklch(88.5% 0.062 18.334);
+  --color-red-900: oklch(93.6% 0.032 17.717);
+  --color-red-950: oklch(97.1% 0.013 17.38);
+  --color-orange-50: color-mix(in oklab, oklch(70.5% 0.213 47.604) 10%, #15181b);
+  --color-orange-100: color-mix(in oklab, oklch(70.5% 0.213 47.604) 18%, #15181b);
+  --color-orange-200: color-mix(in oklab, oklch(70.5% 0.213 47.604) 32%, #15181b);
+  --color-orange-700: oklch(83.7% 0.128 66.29);
+  --color-orange-800: oklch(90.1% 0.076 70.697);
+  --color-orange-900: oklch(95.4% 0.038 75.164);
+  --color-orange-950: oklch(98% 0.016 73.684);
+  --color-amber-50: color-mix(in oklab, oklch(76.9% 0.188 70.08) 10%, #15181b);
+  --color-amber-100: color-mix(in oklab, oklch(76.9% 0.188 70.08) 18%, #15181b);
+  --color-amber-200: color-mix(in oklab, oklch(76.9% 0.188 70.08) 32%, #15181b);
+  --color-amber-700: oklch(87.9% 0.169 91.605);
+  --color-amber-800: oklch(92.4% 0.12 95.746);
+  --color-amber-900: oklch(96.2% 0.059 95.617);
+  --color-amber-950: oklch(98.7% 0.022 95.277);
+  --color-yellow-50: color-mix(in oklab, oklch(79.5% 0.184 86.047) 10%, #15181b);
+  --color-yellow-100: color-mix(in oklab, oklch(79.5% 0.184 86.047) 18%, #15181b);
+  --color-yellow-200: color-mix(in oklab, oklch(79.5% 0.184 86.047) 32%, #15181b);
+  --color-yellow-700: oklch(90.5% 0.182 98.111);
+  --color-yellow-800: oklch(94.5% 0.129 101.54);
+  --color-yellow-900: oklch(97.3% 0.071 103.193);
+  --color-yellow-950: oklch(98.7% 0.026 102.212);
+  --color-lime-50: color-mix(in oklab, oklch(76.8% 0.233 130.85) 10%, #15181b);
+  --color-lime-100: color-mix(in oklab, oklch(76.8% 0.233 130.85) 18%, #15181b);
+  --color-lime-200: color-mix(in oklab, oklch(76.8% 0.233 130.85) 32%, #15181b);
+  --color-lime-700: oklch(89.7% 0.196 126.665);
+  --color-lime-800: oklch(93.8% 0.127 124.321);
+  --color-lime-900: oklch(96.7% 0.067 122.328);
+  --color-lime-950: oklch(98.6% 0.031 120.757);
+  --color-green-50: color-mix(in oklab, oklch(72.3% 0.219 149.579) 10%, #15181b);
+  --color-green-100: color-mix(in oklab, oklch(72.3% 0.219 149.579) 18%, #15181b);
+  --color-green-200: color-mix(in oklab, oklch(72.3% 0.219 149.579) 32%, #15181b);
+  --color-green-700: oklch(87.1% 0.15 154.449);
+  --color-green-800: oklch(92.5% 0.084 155.995);
+  --color-green-900: oklch(96.2% 0.044 156.743);
+  --color-green-950: oklch(98.2% 0.018 155.826);
+  --color-emerald-50: color-mix(in oklab, oklch(69.6% 0.17 162.48) 10%, #15181b);
+  --color-emerald-100: color-mix(in oklab, oklch(69.6% 0.17 162.48) 18%, #15181b);
+  --color-emerald-200: color-mix(in oklab, oklch(69.6% 0.17 162.48) 32%, #15181b);
+  --color-emerald-700: oklch(84.5% 0.143 164.978);
+  --color-emerald-800: oklch(90.5% 0.093 164.15);
+  --color-emerald-900: oklch(95% 0.052 163.051);
+  --color-emerald-950: oklch(97.9% 0.021 166.113);
+  --color-teal-50: color-mix(in oklab, oklch(70.4% 0.14 182.503) 10%, #15181b);
+  --color-teal-100: color-mix(in oklab, oklch(70.4% 0.14 182.503) 18%, #15181b);
+  --color-teal-200: color-mix(in oklab, oklch(70.4% 0.14 182.503) 32%, #15181b);
+  --color-teal-700: oklch(85.5% 0.138 181.071);
+  --color-teal-800: oklch(91% 0.096 180.426);
+  --color-teal-900: oklch(95.3% 0.051 180.801);
+  --color-teal-950: oklch(98.4% 0.014 180.72);
+  --color-cyan-50: color-mix(in oklab, oklch(71.5% 0.143 215.221) 10%, #15181b);
+  --color-cyan-100: color-mix(in oklab, oklch(71.5% 0.143 215.221) 18%, #15181b);
+  --color-cyan-200: color-mix(in oklab, oklch(71.5% 0.143 215.221) 32%, #15181b);
+  --color-cyan-700: oklch(86.5% 0.127 207.078);
+  --color-cyan-800: oklch(91.7% 0.08 205.041);
+  --color-cyan-900: oklch(95.6% 0.045 203.388);
+  --color-cyan-950: oklch(98.4% 0.019 200.873);
+  --color-sky-50: color-mix(in oklab, oklch(68.5% 0.169 237.323) 10%, #15181b);
+  --color-sky-100: color-mix(in oklab, oklch(68.5% 0.169 237.323) 18%, #15181b);
+  --color-sky-200: color-mix(in oklab, oklch(68.5% 0.169 237.323) 32%, #15181b);
+  --color-sky-700: oklch(82.8% 0.111 230.318);
+  --color-sky-800: oklch(90.1% 0.058 230.902);
+  --color-sky-900: oklch(95.1% 0.026 236.824);
+  --color-sky-950: oklch(97.7% 0.013 236.62);
+  --color-blue-50: color-mix(in oklab, oklch(62.3% 0.214 259.815) 10%, #15181b);
+  --color-blue-100: color-mix(in oklab, oklch(62.3% 0.214 259.815) 18%, #15181b);
+  --color-blue-200: color-mix(in oklab, oklch(62.3% 0.214 259.815) 32%, #15181b);
+  --color-blue-700: oklch(80.9% 0.105 251.813);
+  --color-blue-800: oklch(88.2% 0.059 254.128);
+  --color-blue-900: oklch(93.2% 0.032 255.585);
+  --color-blue-950: oklch(97% 0.014 254.604);
+  --color-indigo-50: color-mix(in oklab, oklch(58.5% 0.233 277.117) 10%, #15181b);
+  --color-indigo-100: color-mix(in oklab, oklch(58.5% 0.233 277.117) 18%, #15181b);
+  --color-indigo-200: color-mix(in oklab, oklch(58.5% 0.233 277.117) 32%, #15181b);
+  --color-indigo-700: oklch(78.5% 0.115 274.713);
+  --color-indigo-800: oklch(87% 0.065 274.039);
+  --color-indigo-900: oklch(93% 0.034 272.788);
+  --color-indigo-950: oklch(96.2% 0.018 272.314);
+  --color-violet-50: color-mix(in oklab, oklch(60.6% 0.25 292.717) 10%, #15181b);
+  --color-violet-100: color-mix(in oklab, oklch(60.6% 0.25 292.717) 18%, #15181b);
+  --color-violet-200: color-mix(in oklab, oklch(60.6% 0.25 292.717) 32%, #15181b);
+  --color-violet-700: oklch(81.1% 0.111 293.571);
+  --color-violet-800: oklch(89.4% 0.057 293.283);
+  --color-violet-900: oklch(94.3% 0.029 294.588);
+  --color-violet-950: oklch(96.9% 0.016 293.756);
+  --color-purple-50: color-mix(in oklab, oklch(62.7% 0.265 303.9) 10%, #15181b);
+  --color-purple-100: color-mix(in oklab, oklch(62.7% 0.265 303.9) 18%, #15181b);
+  --color-purple-200: color-mix(in oklab, oklch(62.7% 0.265 303.9) 32%, #15181b);
+  --color-purple-700: oklch(82.7% 0.119 306.383);
+  --color-purple-800: oklch(90.2% 0.063 306.703);
+  --color-purple-900: oklch(94.6% 0.033 307.174);
+  --color-purple-950: oklch(97.7% 0.014 308.299);
+  --color-fuchsia-50: color-mix(in oklab, oklch(66.7% 0.295 322.15) 10%, #15181b);
+  --color-fuchsia-100: color-mix(in oklab, oklch(66.7% 0.295 322.15) 18%, #15181b);
+  --color-fuchsia-200: color-mix(in oklab, oklch(66.7% 0.295 322.15) 32%, #15181b);
+  --color-fuchsia-700: oklch(83.3% 0.145 321.434);
+  --color-fuchsia-800: oklch(90.3% 0.076 319.62);
+  --color-fuchsia-900: oklch(95.2% 0.037 318.852);
+  --color-fuchsia-950: oklch(97.7% 0.017 320.058);
+  --color-pink-50: color-mix(in oklab, oklch(65.6% 0.241 354.308) 10%, #15181b);
+  --color-pink-100: color-mix(in oklab, oklch(65.6% 0.241 354.308) 18%, #15181b);
+  --color-pink-200: color-mix(in oklab, oklch(65.6% 0.241 354.308) 32%, #15181b);
+  --color-pink-700: oklch(82.3% 0.12 346.018);
+  --color-pink-800: oklch(89.9% 0.061 343.231);
+  --color-pink-900: oklch(94.8% 0.028 342.258);
+  --color-pink-950: oklch(97.1% 0.014 343.198);
+  --color-rose-50: color-mix(in oklab, oklch(64.5% 0.246 16.439) 10%, #15181b);
+  --color-rose-100: color-mix(in oklab, oklch(64.5% 0.246 16.439) 18%, #15181b);
+  --color-rose-200: color-mix(in oklab, oklch(64.5% 0.246 16.439) 32%, #15181b);
+  --color-rose-700: oklch(81% 0.117 11.638);
+  --color-rose-800: oklch(89.2% 0.058 10.001);
+  --color-rose-900: oklch(94.1% 0.03 12.58);
+  --color-rose-950: oklch(96.9% 0.015 12.422);
 }
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
   * {
     border-color: var(--color-border);
   }
@@ -28,11 +201,6 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     background-color: var(--color-background);
-    background-image:
-      radial-gradient(40rem 30rem at 0% 0%, rgb(167 243 208 / 0.35), transparent 60%),
-      radial-gradient(36rem 28rem at 100% 0%, rgb(221 214 254 / 0.45), transparent 60%),
-      radial-gradient(40rem 30rem at 100% 100%, rgb(254 240 138 / 0.25), transparent 60%);
-    background-attachment: fixed;
   }
   h1,
   h2,
@@ -40,26 +208,98 @@
     letter-spacing: -0.02em;
   }
   ::selection {
-    background: rgb(167 243 208);
+    background: rgb(61 220 151 / 0.35);
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
   }
 }
 
+/* Leaflet di tema gelap */
 .leaflet-container {
   font-family: var(--font-sans);
   z-index: 0;
+  background: #0d0f11;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--color-surface) !important;
+  color: var(--color-foreground) !important;
+  border-color: var(--color-border) !important;
+}
+.leaflet-bar {
+  border-color: var(--color-border) !important;
+}
+.leaflet-control-attribution {
+  background: rgb(13 15 17 / 0.75) !important;
+  color: var(--color-muted-foreground);
+}
+.leaflet-control-attribution a {
+  color: var(--color-primary-700);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip,
+.leaflet-tooltip {
+  background: var(--color-surface) !important;
+  color: var(--color-foreground) !important;
+  border-color: var(--color-border) !important;
+}
+.leaflet-tooltip-top::before {
+  border-top-color: var(--color-surface);
+}
+/* Peta OSM digelapkan (gaya peta malam) tanpa layanan tile berbayar. */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
+@media print {
+  .leaflet-tile-pane {
+    filter: none;
+  }
 }
 .truk-icon {
   background: transparent;
   border: none;
 }
 
+/* Recharts di tema gelap */
+.recharts-cartesian-axis-tick-value,
+.recharts-legend-item-text {
+  fill: var(--color-muted-foreground);
+}
+.recharts-default-tooltip {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  border-radius: 12px;
+}
+
 /* scrollbar halus */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+  scrollbar-color: rgb(141 150 159 / 0.35) transparent;
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+    --color-background: #ffffff;
+    --color-card: #ffffff;
+    --color-surface: #f5f5f5;
+    --color-muted: #f1f5f9;
+    --color-foreground: #0f172a;
+    --color-muted-foreground: #475569;
+    --color-border: #d4d4d8;
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-slate-950: oklch(12.9% 0.042 264.695);
+  }
   .no-print {
     display: none !important;
   }

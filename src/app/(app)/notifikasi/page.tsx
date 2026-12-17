@@ -83,7 +83,7 @@ export default async function NotifikasiPage({ searchParams }: { searchParams: P
                   </div>
                   <div className="flex shrink-0 gap-2">
                     {n.link ? (
-                      <Link href={`/api/notifikasi/${n.id}/buka`} prefetch={false} className="inline-flex h-8 items-center gap-1 rounded-md border bg-white px-3 text-xs hover:bg-muted">
+                      <Link href={`/api/notifikasi/${n.id}/buka`} prefetch={false} className="inline-flex h-8 items-center gap-1 rounded-md border bg-card px-3 text-xs hover:bg-muted">
                         <ExternalLink className="size-3" /> Buka
                       </Link>
                     ) : null}

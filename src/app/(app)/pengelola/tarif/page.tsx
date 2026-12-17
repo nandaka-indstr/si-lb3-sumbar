@@ -55,7 +55,7 @@ export default async function TarifPage() {
                         <Input name={`harga_${j.id}`} type="number" min={0} step={100} defaultValue={t?.hargaPerKg ?? ""} placeholder="tidak dilayani" aria-label={`Harga ${j.kode}`} />
                       </TD>
                       <TD>
-                        <input type="checkbox" name={`aktif_${j.id}`} defaultChecked={t?.aktif ?? false} className="size-4 accent-teal-700" aria-label={`Aktif ${j.kode}`} />
+                        <input type="checkbox" name={`aktif_${j.id}`} defaultChecked={t?.aktif ?? false} className="size-4 accent-primary" aria-label={`Aktif ${j.kode}`} />
                       </TD>
                     </TR>
                   );

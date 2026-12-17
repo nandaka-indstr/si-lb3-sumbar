@@ -47,7 +47,7 @@ export function GrafikBatang({ data, x, seri, format, stacked, tinggi = 260, hor
   return (
     <ResponsiveContainer width="100%" height={tinggi}>
       <BarChart data={data} layout={horizontal ? "vertical" : "horizontal"} margin={{ left: horizontal ? 20 : 0, right: 10, top: 5 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+        <CartesianGrid strokeDasharray="3 3" stroke="#262b31" />
         {horizontal ? (
           <>
             <XAxis type="number" tickFormatter={(v) => fmt(format, v)} fontSize={11} />
@@ -74,7 +74,7 @@ export function GrafikGaris({ data, x, seri, format, tinggi = 260 }: { data: Row
   return (
     <ResponsiveContainer width="100%" height={tinggi}>
       <LineChart data={data} margin={{ right: 10, top: 5 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+        <CartesianGrid strokeDasharray="3 3" stroke="#262b31" />
         <XAxis dataKey={x} fontSize={11} />
         <YAxis tickFormatter={(v) => fmt(format, v)} fontSize={11} width={70} />
         <Tooltip formatter={(v) => fmt(format, Number(v))} />
@@ -112,7 +112,7 @@ function NodeSankey(props: SankeyNodeProps & { kedalamanMaks: number; format?: F
   return (
     <Layer key={`n-${index}`}>
       <Rectangle x={x} y={y} width={width} height={height} fill={PALET[index % PALET.length]} fillOpacity={0.9} />
-      <text x={kanan ? x - 6 : x + width + 6} y={y + height / 2} textAnchor={kanan ? "end" : "start"} dominantBaseline="middle" fontSize={11} fill="#1e293b">
+      <text x={kanan ? x - 6 : x + width + 6} y={y + height / 2} textAnchor={kanan ? "end" : "start"} dominantBaseline="middle" fontSize={11} fill="#e9edf0">
         {payload.name} ({fmt(format, payload.value)})
       </text>
     </Layer>
@@ -130,7 +130,7 @@ export function GrafikSankey({ nodes, links, format = "kg", tinggi = 480 }: { no
             nodePadding={14}
             nodeWidth={10}
             margin={{ left: 10, right: 10, top: 10, bottom: 10 }}
-            link={{ stroke: "#0f766e", strokeOpacity: 0.25 }}
+            link={{ stroke: "#3ddc97", strokeOpacity: 0.25 }}
             node={(p: unknown) => <NodeSankey {...(p as SankeyNodeProps)} kedalamanMaks={2} format={format} />}
           >
             <Tooltip formatter={(v) => fmt(format, Number(v))} />
@@ -152,15 +152,15 @@ function Kosong({ tinggi }: { tinggi: number }) {
 /** Gauge setengah lingkaran sederhana (SVG). */
 export function Gauge({ persen, label, sub }: { persen: number; label: string; sub?: string }) {
   const p = Math.max(0, Math.min(100, persen));
-  const warna = p >= 95 ? "#dc2626" : p >= 80 ? "#f59e0b" : "#0f766e";
+  const warna = p >= 95 ? "#dc2626" : p >= 80 ? "#f59e0b" : "#3ddc97";
   const r = 60;
   const keliling = Math.PI * r;
   return (
     <div className="flex min-w-0 flex-col items-center">
       <svg viewBox="0 0 150 90" className="w-full max-w-40">
-        <path d="M15 80 A60 60 0 0 1 135 80" fill="none" stroke="#e2e8f0" strokeWidth="14" strokeLinecap="round" />
+        <path d="M15 80 A60 60 0 0 1 135 80" fill="none" stroke="#262b31" strokeWidth="14" strokeLinecap="round" />
         <path d="M15 80 A60 60 0 0 1 135 80" fill="none" stroke={warna} strokeWidth="14" strokeLinecap="round" strokeDasharray={`${(p / 100) * keliling} ${keliling}`} />
-        <text x="75" y="72" textAnchor="middle" fontSize="20" fontWeight="600" fill="#0f172a">
+        <text x="75" y="72" textAnchor="middle" fontSize="20" fontWeight="600" fill="#e9edf0">
           {p.toLocaleString("id-ID", { maximumFractionDigits: 1 })}%
         </text>
       </svg>

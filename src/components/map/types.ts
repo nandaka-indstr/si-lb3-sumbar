@@ -33,7 +33,7 @@ export type PetaProps = {
 export const WARNA_PETA = {
   industri: "#2563eb",
   rs: "#db2777",
-  pengelola: "#0f766e",
+  pengelola: "#3ddc97",
   fasilitas: "#7c3aed",
   siaga: "#16a34a",
   jalan: "#f59e0b",

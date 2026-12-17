@@ -114,7 +114,7 @@ export default async function JadwalPage({ searchParams }: { searchParams: Promi
                         {isi.length ? (
                           <div className="flex flex-col gap-1">
                             {isi.map((t) => (
-                              <Link key={t.id} href={`/pengelola/order/${t.permintaanId}`} className="block rounded border border-primary-100 bg-white p-1 hover:border-primary">
+                              <Link key={t.id} href={`/pengelola/order/${t.permintaanId}`} className="block rounded border border-primary-100 bg-card p-1 hover:border-primary">
                                 <span className="flex items-center justify-between gap-1">
                                   <span className="font-mono font-semibold">{t.urutanRute ? `#${t.urutanRute} ` : ""}{t.permintaan.kode.slice(-5)}</span>
                                   <span className="text-muted-foreground">{t.etaJemput ? jam(t.etaJemput) : ""}</span>

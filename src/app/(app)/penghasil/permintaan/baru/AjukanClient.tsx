@@ -57,7 +57,7 @@ export function AjukanClient({ stok, awal, pengelolaAwal, tanggalAwal, tanggalMi
               const on = dipilih.includes(s.id);
               return (
                 <label key={s.id} className={cn("flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition", on ? "border-primary bg-primary-50" : "hover:bg-muted")}>
-                  <input type="checkbox" checked={on} onChange={() => toggle(s.id)} className="mt-1 size-4 accent-teal-700" />
+                  <input type="checkbox" checked={on} onChange={() => toggle(s.id)} className="mt-1 size-4 accent-primary" />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="rounded bg-slate-100 px-1.5 font-mono text-xs font-semibold">{s.kode}</span>
@@ -115,7 +115,7 @@ export function AjukanClient({ stok, awal, pengelolaAwal, tanggalAwal, tanggalMi
                   {cocok.map((o, i) => (
                     <tr key={o.pengelolaId} className={cn("cursor-pointer", pilihPg === o.pengelolaId ? "bg-primary-50" : "hover:bg-muted/50")} onClick={() => setPilihPg(o.pengelolaId)}>
                       <td className="px-3 py-2">
-                        <input type="radio" name="pg-pilih" checked={pilihPg === o.pengelolaId} onChange={() => setPilihPg(o.pengelolaId)} className="accent-teal-700" aria-label={`Pilih ${o.nama}`} />
+                        <input type="radio" name="pg-pilih" checked={pilihPg === o.pengelolaId} onChange={() => setPilihPg(o.pengelolaId)} className="accent-primary" aria-label={`Pilih ${o.nama}`} />
                       </td>
                       <td className="px-3 py-2">
                         <p className="flex flex-wrap items-center gap-1.5 font-medium">

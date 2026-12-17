@@ -43,7 +43,7 @@ export default async function RiwayatPage({ searchParams }: { searchParams: Prom
         deskripsi="Seluruh permintaan penjemputan beserta manifes, serah terima, verifikasi, biaya, dan status akhir pengelolaan."
         aksi={
           <>
-            <a href={`/api/penghasil/riwayat.csv?${qs}`} className="inline-flex h-9 items-center gap-2 rounded-md border bg-white px-4 text-sm font-medium hover:bg-muted">
+            <a href={`/api/penghasil/riwayat.csv?${qs}`} className="inline-flex h-9 items-center gap-2 rounded-md border bg-card px-4 text-sm font-medium hover:bg-muted">
               <Download className="size-4" /> Ekspor CSV
             </a>
             <LinkButton href="/penghasil/permintaan/baru">

@@ -28,7 +28,7 @@ export function PersonelForm({ p }: { p?: P }) {
       </Field>
       <div className="flex items-end gap-3">
         <label className="flex items-center gap-2 pb-2 text-sm">
-          <input type="checkbox" name="aktif" defaultChecked={p ? p.aktif : true} className="accent-teal-700" /> Aktif
+          <input type="checkbox" name="aktif" defaultChecked={p ? p.aktif : true} className="accent-primary" /> Aktif
         </label>
         <SubmitButton className="flex-1">
           <Save /> {p ? "Simpan" : "Tambah"}

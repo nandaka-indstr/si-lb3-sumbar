@@ -61,7 +61,7 @@ export function CariClient({ alternatif, jenis }: { alternatif: AlternatifRow[];
                   {bobot[k]} ({(bn[k] * 100).toFixed(0)}%)
                 </span>
               </span>
-              <input type="range" min={0} max={100} step={5} value={bobot[k]} onChange={(e) => setBobot({ ...bobot, [k]: Number(e.target.value) })} className="accent-teal-700" aria-label={`Bobot ${LABEL_KRITERIA[k]}`} />
+              <input type="range" min={0} max={100} step={5} value={bobot[k]} onChange={(e) => setBobot({ ...bobot, [k]: Number(e.target.value) })} className="accent-primary" aria-label={`Bobot ${LABEL_KRITERIA[k]}`} />
             </label>
           ))}
           <div className="sm:col-span-2 lg:col-span-4">

@@ -85,7 +85,7 @@ export function ArmadaLive({ fasilitas }: { fasilitas: { id: number; nama: strin
       </div>
       <ul className="flex flex-col gap-2">
         {d.kendaraan.map((k) => (
-          <li key={k.id} className="rounded-lg border bg-white p-3 text-sm">
+          <li key={k.id} className="rounded-lg border bg-card p-3 text-sm">
             <div className="flex items-center gap-2">
               <span className="inline-block size-2.5 rounded-full" style={{ background: warnaStatus(k) }} />
               <span className="font-mono font-semibold">{k.nopol}</span>

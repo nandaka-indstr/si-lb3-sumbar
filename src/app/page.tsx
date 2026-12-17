@@ -75,9 +75,9 @@ const LANGKAH = [
 
 function Akordeon({ id, Icon, judul, children, buka }: { id: string; Icon: typeof Leaf; judul: string; children: React.ReactNode; buka?: boolean }) {
   return (
-    <details id={id} open={buka} className="group scroll-mt-24 rounded-3xl border border-white/80 bg-white/80 shadow-[0_8px_30px_-12px_rgb(15_118_110/0.18)] backdrop-blur-sm">
+    <details id={id} open={buka} className="group scroll-mt-24 rounded-3xl border border-border bg-card/80 shadow-[0_8px_30px_-12px_rgb(15_118_110/0.18)] backdrop-blur-sm">
       <summary className="flex cursor-pointer list-none items-center gap-3 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
-        <span className="rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 p-2.5 text-white shadow-md shadow-emerald-500/25">
+        <span className="rounded-2xl bg-primary p-2.5 text-primary-foreground">
           <Icon className="size-5" />
         </span>
         <span className="flex-1 text-lg font-bold">{judul}</span>
@@ -110,10 +110,10 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-white/70 bg-white/70 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-border bg-card/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
-            <span className="rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-violet-600 p-2 text-white shadow-lg shadow-teal-500/30">
+            <span className="rounded-2xl bg-primary p-2 text-primary-foreground">
               <Leaf className="size-5" />
             </span>
             <span className="font-extrabold tracking-tight">SI-LB3 Sumbar</span>
@@ -144,24 +144,24 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
 
       <main className="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-10 sm:px-6 sm:py-14">
         {/* Hero */}
-        <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-teal-600 to-violet-600 p-7 text-white shadow-2xl shadow-emerald-900/20 sm:p-12">
-          <div className="pointer-events-none absolute -right-16 -bottom-20 size-72 rounded-full bg-white/10" />
-          <div className="pointer-events-none absolute top-8 right-10 size-28 rounded-full bg-lime-300/30" />
+        <section className="relative overflow-hidden rounded-[2rem] border border-border bg-card p-7 sm:p-12">
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
+          <div className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-primary/15 blur-3xl" />
           <div className="relative max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-bold text-primary ring-1 ring-border">
               <Recycle className="size-3.5" /> Sumatera Barat
             </span>
             <h1 className="mt-4 text-3xl leading-tight font-extrabold tracking-tight sm:text-5xl">
-              Limbah B3 itu berbahaya. <span className="text-lime-200">Yuk, kelola dengan benar.</span>
+              Limbah B3 itu berbahaya. <span className="text-primary">Yuk, kelola dengan benar.</span>
             </h1>
-            <p className="mt-4 text-white/90 sm:text-lg">
+            <p className="mt-4 text-muted-foreground sm:text-lg">
               Kenali apa itu limbah B3, cara menanganinya, dan temukan pengelola yang sertifikasinya sudah diverifikasi Dinas Lingkungan Hidup.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#edukasi" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-teal-700 shadow-lg transition hover:-translate-y-0.5">
+              <a href="#edukasi" className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:brightness-110">
                 Pelajari limbah B3 <ArrowRight className="size-4" />
               </a>
-              <a href="#pengelola" className="inline-flex h-11 items-center gap-2 rounded-full bg-white/15 px-6 text-sm font-bold ring-1 ring-white/40 transition hover:bg-white/25">
+              <a href="#pengelola" className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-bold ring-1 ring-border transition hover:bg-surface">
                 <BadgeCheck className="size-4" /> Cari pengelola tersertifikasi
               </a>
             </div>
@@ -182,7 +182,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {KARAKTERISTIK.map(({ Icon, nama, ket, warna }) => (
-                <div key={nama} className="flex gap-3 rounded-2xl border bg-white/70 p-4">
+                <div key={nama} className="flex gap-3 rounded-2xl border bg-card/70 p-4">
                   <span className={`h-fit rounded-xl bg-gradient-to-br ${warna} p-2 text-white`}>
                     <Icon className="size-5" />
                   </span>
@@ -198,7 +198,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
           <Akordeon id="jenis" Icon={Package} judul="Jenis & contoh limbah B3 yang umum">
             <div className="grid gap-3 sm:grid-cols-2">
               {JENIS.map(({ Icon, nama, contoh }) => (
-                <div key={nama} className="flex gap-3 rounded-2xl border bg-white/70 p-4">
+                <div key={nama} className="flex gap-3 rounded-2xl border bg-card/70 p-4">
                   <span className="h-fit rounded-xl bg-violet-100 p-2 text-violet-700">
                     <Icon className="size-5" />
                   </span>
@@ -214,8 +214,8 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
           <Akordeon id="penanganan" Icon={Recycle} judul="Cara penanganan yang benar">
             <ol className="grid gap-3 sm:grid-cols-2">
               {PENANGANAN.map(({ Icon, judul, isi }, i) => (
-                <li key={judul} className="flex gap-3 rounded-2xl border bg-white/70 p-4">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white">
+                <li key={judul} className="flex gap-3 rounded-2xl border bg-card/70 p-4">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                     <Icon className="size-5" />
                   </span>
                   <div>
@@ -239,19 +239,19 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
 
           <Akordeon id="bahaya" Icon={Gavel} judul="Kenapa tidak boleh dibuang sembarangan?">
             <div className="grid gap-3 md:grid-cols-3">
-              <div className="rounded-2xl border bg-white/70 p-4">
+              <div className="rounded-2xl border bg-card/70 p-4">
                 <p className="flex items-center gap-2 font-bold">
                   <HeartPulse className="size-5 text-rose-500" /> Kesehatan
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">Bisa menularkan penyakit (jarum suntik bekas), menyebabkan keracunan logam berat seperti merkuri dan timbal, luka bakar kimia, dan gangguan kesehatan jangka panjang.</p>
               </div>
-              <div className="rounded-2xl border bg-white/70 p-4">
+              <div className="rounded-2xl border bg-card/70 p-4">
                 <p className="flex items-center gap-2 font-bold">
                   <Droplets className="size-5 text-sky-500" /> Lingkungan
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">Mencemari tanah, air sumur, sungai, dan laut. Oli bekas yang dibuang ke saluran air menutupi permukaan air, dan baterai rusak di tempat sampah bisa memicu kebakaran.</p>
               </div>
-              <div className="rounded-2xl border bg-white/70 p-4">
+              <div className="rounded-2xl border bg-card/70 p-4">
                 <p className="flex items-center gap-2 font-bold">
                   <Gavel className="size-5 text-violet-500" /> Hukum
                 </p>
@@ -269,9 +269,9 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
           <p className="mt-1 text-muted-foreground">Satu alur dari TPS sampai limbah tuntas dikelola.</p>
           <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {LANGKAH.map(({ Icon, judul, isi }, i) => (
-              <li key={judul} className="relative rounded-3xl border border-white/80 bg-white/85 p-5 shadow-[0_8px_30px_-12px_rgb(15_118_110/0.18)]">
+              <li key={judul} className="relative rounded-3xl border border-border bg-card/85 p-5 shadow-[0_8px_30px_-12px_rgb(15_118_110/0.18)]">
                 <span className="absolute top-4 right-5 text-4xl font-extrabold text-slate-100">{i + 1}</span>
-                <span className="relative inline-flex rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-violet-500 p-2.5 text-white">
+                <span className="relative inline-flex rounded-2xl bg-primary p-2.5 text-primary-foreground">
                   <Icon className="size-5" />
                 </span>
                 <p className="relative mt-3 font-bold">{judul}</p>
@@ -285,7 +285,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
         <section id="pengelola" className="scroll-mt-24">
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Daftar Pengelola Tersertifikasi</h2>
           <p className="mt-1 text-muted-foreground">Hanya pengelola dengan sertifikasi yang sudah diverifikasi DLH dan masih berlaku.</p>
-          <form method="get" action="/#pengelola" className="mt-5 flex flex-col gap-2 rounded-3xl border border-white/80 bg-white/80 p-3 sm:flex-row">
+          <form method="get" action="/#pengelola" className="mt-5 flex flex-col gap-2 rounded-3xl border border-border bg-card/80 p-3 sm:flex-row">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input name="q" defaultValue={str(sp.q)} placeholder="Cari nama pengelola atau nomor sertifikat…" className="pl-10" maxLength={80} aria-label="Cari pengelola" />
@@ -298,17 +298,17 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
                 </option>
               ))}
             </Select>
-            <button type="submit" className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-5 text-sm font-semibold text-white shadow-md shadow-emerald-500/25">
+            <button type="submit" className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">
               <Search className="size-4" /> Cari
             </button>
           </form>
 
           {!daftar.length ? (
-            <div className="mt-4 rounded-3xl border-2 border-dashed border-slate-200 bg-white/50 p-8 text-center text-sm text-muted-foreground">Tidak ada pengelola tersertifikasi yang cocok dengan pencarian.</div>
+            <div className="mt-4 rounded-3xl border-2 border-dashed border-slate-200 bg-card/50 p-8 text-center text-sm text-muted-foreground">Tidak ada pengelola tersertifikasi yang cocok dengan pencarian.</div>
           ) : (
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {daftar.map((p) => (
-                <article key={p.id} className="flex flex-col gap-3 rounded-3xl border border-white/80 bg-white/85 p-5 shadow-[0_8px_30px_-12px_rgb(15_118_110/0.18)]">
+                <article key={p.id} className="flex flex-col gap-3 rounded-3xl border border-border bg-card/85 p-5 shadow-[0_8px_30px_-12px_rgb(15_118_110/0.18)]">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <p className="text-lg font-bold">{p.nama}</p>
@@ -354,7 +354,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
         </section>
 
         {/* Ajakan */}
-        <section className="flex flex-col items-center gap-4 rounded-[2rem] border border-white/80 bg-white/80 p-8 text-center shadow-[0_8px_30px_-12px_rgb(15_118_110/0.18)]">
+        <section className="flex flex-col items-center gap-4 rounded-[2rem] border border-border bg-card/80 p-8 text-center shadow-[0_8px_30px_-12px_rgb(15_118_110/0.18)]">
           <h2 className="text-2xl font-extrabold tracking-tight">Siap mulai mengelola limbah B3 dengan rapi?</h2>
           <p className="max-w-xl text-muted-foreground">Daftar sebagai penghasil limbah untuk mencari pengangkut, atau sebagai pengelola untuk menerima permintaan penjemputan.</p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -368,7 +368,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
         </section>
       </main>
 
-      <footer className="border-t border-white/70 bg-white/50">
+      <footer className="border-t border-border bg-card/50">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted-foreground sm:px-6">
           <p>
             <b>Rujukan regulasi:</b> UU No. 32 Tahun 2009 tentang Perlindungan dan Pengelolaan Lingkungan Hidup; PP No. 22 Tahun 2021 tentang Penyelenggaraan Perlindungan dan Pengelolaan Lingkungan Hidup; Permen LHK

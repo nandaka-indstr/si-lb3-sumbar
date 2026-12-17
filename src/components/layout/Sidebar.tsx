@@ -77,15 +77,15 @@ export function Sidebar({ nav }: { nav: { grup: string; items: NavItem[] }[] }) 
                     href={it.href}
                     onClick={() => setBuka(false)}
                     className={cn(
-                      "group flex items-center gap-3 rounded-2xl px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-white hover:text-slate-900 hover:shadow-sm",
-                      on && "bg-gradient-to-r from-emerald-500 to-teal-600 font-semibold text-white shadow-md shadow-emerald-500/25 hover:bg-transparent hover:text-white",
+                      "group relative flex items-center gap-3 rounded-2xl px-3 py-2 text-sm font-medium text-slate-500 transition hover:bg-surface hover:text-foreground",
+                      on && "bg-surface font-semibold text-foreground ring-1 ring-border before:absolute before:top-2 before:bottom-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-primary",
                     )}
                   >
-                    <span className={cn("rounded-xl p-1.5 transition", on ? "bg-white/20" : "bg-slate-100 text-teal-700 group-hover:bg-emerald-50")}>
+                    <span className={cn("rounded-xl p-1.5 transition", on ? "bg-primary text-primary-foreground" : "bg-surface text-slate-500 group-hover:text-primary")}>
                       <Icon className="size-4 shrink-0" />
                     </span>
                     <span className="flex-1">{it.label}</span>
-                    {it.kode ? <span className={cn("rounded-full px-1.5 text-[10px] font-bold", on ? "bg-white/20 text-white" : "bg-violet-50 text-violet-600")}>{it.kode}</span> : null}
+                    {it.kode ? <span className={cn("rounded-full px-1.5 text-[10px] font-bold", on ? "bg-primary-50 text-primary" : "bg-surface text-slate-400")}>{it.kode}</span> : null}
                   </Link>
                 </li>
               );
@@ -98,20 +98,20 @@ export function Sidebar({ nav }: { nav: { grup: string; items: NavItem[] }[] }) 
 
   return (
     <>
-      <button className="no-print fixed top-3 left-3 z-40 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 p-2 text-white shadow-md lg:hidden" onClick={() => setBuka(true)} aria-label="Buka menu">
+      <button className="no-print fixed top-3 left-3 z-40 rounded-xl bg-primary p-2 text-primary-foreground lg:hidden" onClick={() => setBuka(true)} aria-label="Buka menu">
         <Menu className="size-4" />
       </button>
-      <aside className="no-print sticky top-0 hidden h-screen w-72 shrink-0 overflow-y-auto border-r border-white/70 bg-white/60 backdrop-blur-xl lg:block">
+      <aside className="no-print sticky top-0 hidden h-screen w-72 shrink-0 overflow-y-auto border-r border-border bg-card lg:block">
         <Brand />
         {isi}
       </aside>
       {buka ? (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-slate-900/30 backdrop-blur-sm" onClick={() => setBuka(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 overflow-y-auto bg-white/95 shadow-2xl">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setBuka(false)} />
+          <aside className="absolute inset-y-0 left-0 w-72 overflow-y-auto border-r border-border bg-card shadow-2xl">
             <div className="flex items-center justify-between pr-3">
               <Brand />
-              <button onClick={() => setBuka(false)} className="rounded-lg p-1 text-slate-500 hover:bg-slate-100" aria-label="Tutup menu">
+              <button onClick={() => setBuka(false)} className="rounded-lg p-1 text-slate-500 hover:bg-surface" aria-label="Tutup menu">
                 <X className="size-5" />
               </button>
             </div>
@@ -126,7 +126,7 @@ export function Sidebar({ nav }: { nav: { grup: string; items: NavItem[] }[] }) 
 function Brand() {
   return (
     <div className="flex items-center gap-2.5 px-5 pt-6 pb-2">
-      <div className="rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-violet-600 p-2 text-white shadow-lg shadow-teal-500/30">
+      <div className="rounded-2xl bg-primary p-2 text-primary-foreground">
         <Leaf className="size-5" />
       </div>
       <div>

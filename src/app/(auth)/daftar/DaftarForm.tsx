@@ -16,9 +16,9 @@ type Wilayah = { id: number; nama: string; lat: number; lng: number };
 
 function Bagian({ no, judul, children }: { no: number; judul: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 rounded-3xl border border-white/80 bg-white/70 p-5 sm:p-6">
+    <section className="flex flex-col gap-4 rounded-3xl border border-border bg-card/70 p-5 sm:p-6">
       <h2 className="flex items-center gap-2 text-base font-bold">
-        <span className="flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-xs text-white">{no}</span>
+        <span className="flex size-7 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">{no}</span>
         {judul}
       </h2>
       {children}
@@ -61,10 +61,10 @@ export function DaftarForm({ wilayah, awal }: { wilayah: Wilayah[]; awal?: "PENG
             onClick={() => setPeran(val)}
             className={cn(
               "flex items-start gap-3 rounded-3xl border-2 p-4 text-left transition",
-              peran === val ? "border-teal-500 bg-emerald-50/80 shadow-md shadow-emerald-500/10" : "border-transparent bg-white/70 ring-1 ring-border hover:bg-white",
+              peran === val ? "border-teal-500 bg-emerald-50/80 shadow-md shadow-emerald-500/10" : "border-transparent bg-card/70 ring-1 ring-border hover:bg-surface",
             )}
           >
-            <span className={cn("rounded-2xl p-2.5", peran === val ? "bg-gradient-to-br from-emerald-400 to-teal-600 text-white" : "bg-slate-100 text-teal-700")}>
+            <span className={cn("rounded-2xl p-2.5", peran === val ? "bg-primary text-primary-foreground" : "bg-slate-100 text-primary")}>
               <Icon className="size-5" />
             </span>
             <span>
@@ -85,8 +85,8 @@ export function DaftarForm({ wilayah, awal }: { wilayah: Wilayah[]; awal?: "PENG
               <legend className="mb-2 text-sm font-semibold text-slate-700">Jenis kegiatan (boleh lebih dari satu)</legend>
               <div className="flex flex-wrap gap-2">
                 {JENIS_KEGIATAN.map((k) => (
-                  <label key={k} className="flex cursor-pointer items-center gap-2 rounded-full border bg-white/80 px-3.5 py-2 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary-50">
-                    <input type="checkbox" name="jenisKegiatan" value={k} defaultChecked={k === "PENGANGKUTAN"} className="accent-teal-700" />
+                  <label key={k} className="flex cursor-pointer items-center gap-2 rounded-full border bg-card/80 px-3.5 py-2 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary-50">
+                    <input type="checkbox" name="jenisKegiatan" value={k} defaultChecked={k === "PENGANGKUTAN"} className="accent-primary" />
                     {LABEL_KEGIATAN[k]}
                   </label>
                 ))}
@@ -161,7 +161,7 @@ export function DaftarForm({ wilayah, awal }: { wilayah: Wilayah[]; awal?: "PENG
       ) : null}
 
       <label className="flex items-start gap-2 text-sm">
-        <input type="checkbox" name="setuju" value="ya" required className="mt-0.5 accent-teal-700" />
+        <input type="checkbox" name="setuju" value="ya" required className="mt-0.5 accent-primary" />
         <span>Saya menyatakan data yang diisi benar dan dapat dipertanggungjawabkan.</span>
       </label>
 
@@ -169,7 +169,7 @@ export function DaftarForm({ wilayah, awal }: { wilayah: Wilayah[]; awal?: "PENG
       <div className="flex flex-col-reverse items-center gap-3 sm:flex-row sm:justify-between">
         <p className="text-sm text-muted-foreground">
           Sudah punya akun?{" "}
-          <Link href="/login" className="font-semibold text-teal-700 hover:underline">
+          <Link href="/login" className="font-semibold text-primary hover:underline">
             Masuk
           </Link>
         </p>

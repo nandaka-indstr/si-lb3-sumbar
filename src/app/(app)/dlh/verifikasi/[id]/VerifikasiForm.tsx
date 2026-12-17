@@ -65,11 +65,11 @@ export function VerifikasiForm({
       <input type="hidden" name="id" value={id} />
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex items-center gap-2 rounded-md border p-2 text-sm">
-          <input type="checkbox" name="jenisSesuai" checked={jenis} onChange={(e) => setJenis(e.target.checked)} className="size-4 accent-teal-700" />
+          <input type="checkbox" name="jenisSesuai" checked={jenis} onChange={(e) => setJenis(e.target.checked)} className="size-4 accent-primary" />
           Jenis limbah (kode) sesuai dokumen
         </label>
         <label className="flex items-center gap-2 rounded-md border p-2 text-sm">
-          <input type="checkbox" name="karakteristikSesuai" checked={kar} onChange={(e) => setKar(e.target.checked)} className="size-4 accent-teal-700" />
+          <input type="checkbox" name="karakteristikSesuai" checked={kar} onChange={(e) => setKar(e.target.checked)} className="size-4 accent-primary" />
           Karakteristik sesuai dokumen
         </label>
       </div>

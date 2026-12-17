@@ -30,7 +30,7 @@ export default async function DlhSertifikasiPage({ searchParams }: { searchParam
           <Link
             key={st}
             href={`/dlh/sertifikasi?status=${st}`}
-            className={cn("rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-border transition", filter === st ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white ring-0" : "bg-white/80 hover:bg-white")}
+            className={cn("rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-border transition", filter === st ? "bg-primary text-primary-foreground ring-0" : "bg-card/80 hover:bg-surface")}
           >
             {LABEL_STATUS_SERTIFIKASI[st]} ({hitung[st]})
           </Link>
@@ -64,7 +64,7 @@ export default async function DlhSertifikasiPage({ searchParams }: { searchParam
                   [
                     "Dokumen",
                     s.dokumenUrl ? (
-                      <a key="d" href={s.dokumenUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-teal-700 underline">
+                      <a key="d" href={s.dokumenUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary underline">
                         <FileText className="size-4" /> {s.dokumenNama ?? "Lihat dokumen"}
                       </a>
                     ) : (
@@ -87,7 +87,7 @@ export default async function DlhSertifikasiPage({ searchParams }: { searchParam
                     </ActionForm>
                   ) : null}
                   {filter !== "DITOLAK" ? (
-                    <details className="rounded-2xl border bg-white/60 p-3">
+                    <details className="rounded-2xl border bg-card/60 p-3">
                       <summary className="cursor-pointer text-sm font-semibold text-rose-700">{filter === "TERVERIFIKASI" ? "Cabut / tolak sertifikasi" : "Tolak dengan alasan"}</summary>
                       <ActionForm action={periksaSertifikasi} className="mt-3 flex flex-col gap-2">
                         <input type="hidden" name="id" value={s.id} />
