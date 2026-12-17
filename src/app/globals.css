@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0d9488;
+  --color-primary-foreground: #ffffff;
+  --color-primary-50: #effdf9;
+  --color-primary-100: #cdfaee;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  --color-primary-800: #115e59;
+  --color-primary-900: #134e4a;
+  --color-accent: #7c3aed;
+  --color-muted: #f1f5f4;
+  --color-muted-foreground: #64748b;
+  --color-border: #e3ebe8;
+  --color-background: #f6faf8;
+  --color-foreground: #0f1f1c;
+  --color-card: #ffffff;
+  --color-destructive: #e11d48;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(40rem 30rem at 0% 0%, rgb(167 243 208 / 0.35), transparent 60%),
+      radial-gradient(36rem 28rem at 100% 0%, rgb(221 214 254 / 0.45), transparent 60%),
+      radial-gradient(40rem 30rem at 100% 100%, rgb(254 240 138 / 0.25), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: rgb(167 243 208);
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+.truk-icon {
+  background: transparent;
+  border: none;
+}
+
+/* scrollbar halus */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

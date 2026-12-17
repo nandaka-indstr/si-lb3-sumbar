@@ -1,0 +1,373 @@
+// SI-LB3 Sumbar — skema data prototipe.
+// Portabel: tidak memakai enum native / scalar list supaya cukup ganti `provider`
+// ke "mysql" atau "postgresql". Nilai enum disimpan sebagai String dan divalidasi
+// di aplikasi (lihat src/lib/domain/konstanta.ts). Array disimpan sebagai JSON string.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Wilayah {
+  id        Int         @id @default(autoincrement())
+  nama      String      @unique
+  tipe      String // KOTA | KABUPATEN
+  lat       Float
+  lng       Float
+  penghasil Penghasil[]
+  pengelola Pengelola[]
+  fasilitas Fasilitas[]
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  nama         String
+  email        String        @unique
+  passwordHash String
+  peran        String // PENGHASIL | PENGELOLA | DLH
+  penghasilId  Int?
+  pengelolaId  Int?
+  penghasil    Penghasil?    @relation(fields: [penghasilId], references: [id])
+  pengelola    Pengelola?    @relation(fields: [pengelolaId], references: [id])
+  notifikasi   Notifikasi[]
+  serahTerima  SerahTerima[]
+  createdAt    DateTime      @default(now())
+}
+
+model JenisLimbah {
+  id            Int              @id @default(autoincrement())
+  kode          String           @unique
+  nama          String
+  kategori      Int
+  sumber        String
+  karakteristik String // JSON array, mis. ["KOROSIF","BERACUN"]
+  tarif         TarifLayanan[]
+  stok          StokTPS[]
+  item          ItemPermintaan[]
+  profil        ProfilTimbulan[]
+}
+
+model Penghasil {
+  id               Int              @id @default(autoincrement())
+  nama             String
+  tipe             String // INDUSTRI | RUMAH_SAKIT
+  sektor           String
+  alamat           String
+  wilayahId        Int
+  wilayah          Wilayah          @relation(fields: [wilayahId], references: [id])
+  lat              Float
+  lng              Float
+  tanggalTerdaftar DateTime
+  kontak           String
+  users            User[]
+  profil           ProfilTimbulan[]
+  stok             StokTPS[]
+  permintaan       Permintaan[]
+}
+
+model ProfilTimbulan {
+  id                  Int         @id @default(autoincrement())
+  penghasilId         Int
+  penghasil           Penghasil   @relation(fields: [penghasilId], references: [id], onDelete: Cascade)
+  jenisLimbahId       Int
+  jenisLimbah         JenisLimbah @relation(fields: [jenisLimbahId], references: [id])
+  estimasiKgPerBulan  Float
+  disimpanDiPendingin Boolean     @default(false)
+}
+
+model Pengelola {
+  id                Int            @id @default(autoincrement())
+  nama              String
+  alamat            String
+  wilayahId         Int
+  wilayah           Wilayah        @relation(fields: [wilayahId], references: [id])
+  lat               Float
+  lng               Float
+  nomorIzin         String
+  izinBerlakuSampai DateTime
+  biayaAngkutPerKm  Float
+  biayaMinimum      Float
+  kontak            String
+  users             User[]
+  tarif             TarifLayanan[]
+  kendaraan         Kendaraan[]
+  personel          Personel[]
+  permintaan        Permintaan[]
+}
+
+model TarifLayanan {
+  id            Int         @id @default(autoincrement())
+  pengelolaId   Int
+  pengelola     Pengelola   @relation(fields: [pengelolaId], references: [id], onDelete: Cascade)
+  jenisLimbahId Int
+  jenisLimbah   JenisLimbah @relation(fields: [jenisLimbahId], references: [id])
+  hargaPerKg    Float
+  aktif         Boolean     @default(true)
+
+  @@unique([pengelolaId, jenisLimbahId])
+}
+
+model StokTPS {
+  id                  Int              @id @default(autoincrement())
+  penghasilId         Int
+  penghasil           Penghasil        @relation(fields: [penghasilId], references: [id], onDelete: Cascade)
+  jenisLimbahId       Int
+  jenisLimbah         JenisLimbah      @relation(fields: [jenisLimbahId], references: [id])
+  beratKg             Float
+  jumlahKemasan       Int
+  jenisKemasan        String
+  tanggalDihasilkan   DateTime
+  disimpanDiPendingin Boolean          @default(false)
+  timbulanHarianKg    Float
+  batasSimpan         DateTime
+  batasSimpanHari     Int
+  status              String           @default("TERSIMPAN") // TERSIMPAN | DIAJUKAN | DISERAHKAN
+  catatan             String?
+  createdAt           DateTime         @default(now())
+  item                ItemPermintaan[]
+}
+
+model Permintaan {
+  id             Int                @id @default(autoincrement())
+  kode           String             @unique
+  penghasilId    Int
+  penghasil      Penghasil          @relation(fields: [penghasilId], references: [id])
+  pengelolaId    Int
+  pengelola      Pengelola          @relation(fields: [pengelolaId], references: [id])
+  tanggalDiminta DateTime
+  status         String // lihat STATUS_PERMINTAAN
+  estimasiBiaya  Float
+  rincianBiaya   String // JSON RincianBiaya
+  jarakKm        Float
+  alasanTolak    String?
+  catatan        String?
+  terlambat      Boolean            @default(false)
+  diajukanAt     DateTime           @default(now())
+  diterimaAt     DateTime?
+  ditolakAt      DateTime?
+  dibatalkanAt   DateTime?
+  dijadwalkanAt  DateTime?
+  dijemputAt     DateTime?
+  berangkatAt    DateTime?
+  tibaAt         DateTime?
+  diverifikasiAt DateTime?
+  selesaiAt      DateTime?
+  tidakSesuaiAt  DateTime?
+  perjalananId   Int?
+  perjalanan     Perjalanan?        @relation(fields: [perjalananId], references: [id])
+  items          ItemPermintaan[]
+  penugasan      Penugasan?
+  manifes        Manifes?
+  serahTerima    SerahTerima[]
+  verifikasi     Verifikasi?
+  batch          BatchPengelolaan[]
+
+  @@index([status])
+  @@index([pengelolaId, status])
+  @@index([penghasilId, status])
+}
+
+model ItemPermintaan {
+  id             Int         @id @default(autoincrement())
+  permintaanId   Int
+  permintaan     Permintaan  @relation(fields: [permintaanId], references: [id], onDelete: Cascade)
+  stokTpsId      Int?
+  stokTps        StokTPS?    @relation(fields: [stokTpsId], references: [id], onDelete: SetNull)
+  jenisLimbahId  Int
+  jenisLimbah    JenisLimbah @relation(fields: [jenisLimbahId], references: [id])
+  beratKgDiminta Float
+  jumlahKemasan  Int
+  jenisKemasan   String
+}
+
+model Kendaraan {
+  id                      Int          @id @default(autoincrement())
+  pengelolaId             Int
+  pengelola               Pengelola    @relation(fields: [pengelolaId], references: [id], onDelete: Cascade)
+  nopol                   String       @unique
+  jenis                   String // TRUK_BOX | TRUK_BAK_TERTUTUP | BOX_BERPENDINGIN
+  kapasitasKg             Float
+  jenisLimbahDiizinkan    String // JSON array kode limbah
+  izinAngkutBerlakuSampai DateTime
+  status                  String       @default("SIAGA") // SIAGA | DALAM_PERJALANAN | TIBA | PERAWATAN
+  penugasan               Penugasan[]
+  perjalanan              Perjalanan[]
+}
+
+model Personel {
+  id                Int                 @id @default(autoincrement())
+  pengelolaId       Int
+  pengelola         Pengelola           @relation(fields: [pengelolaId], references: [id], onDelete: Cascade)
+  nama              String
+  nik               String
+  jenis             String // PENGEMUDI | PETUGAS
+  noHp              String
+  aktif             Boolean             @default(true)
+  dokumen           DokumenKompetensi[]
+  tugasPengemudi    Penugasan[]         @relation("pengemudi")
+  tugasPetugas      Penugasan[]         @relation("petugas")
+}
+
+model DokumenKompetensi {
+  id            Int      @id @default(autoincrement())
+  personelId    Int
+  personel      Personel @relation(fields: [personelId], references: [id], onDelete: Cascade)
+  jenis         String // SIM_B1_UMUM | SIM_B2_UMUM | SERTIFIKAT_PENGANGKUTAN_B3 | SERTIFIKAT_TANGGAP_DARURAT
+  nomor         String
+  berlakuSampai DateTime
+  fileUrl       String?
+}
+
+model Penugasan {
+  id            Int        @id @default(autoincrement())
+  permintaanId  Int        @unique
+  permintaan    Permintaan @relation(fields: [permintaanId], references: [id], onDelete: Cascade)
+  kendaraanId   Int
+  kendaraan     Kendaraan  @relation(fields: [kendaraanId], references: [id])
+  pengemudiId   Int
+  pengemudi     Personel   @relation("pengemudi", fields: [pengemudiId], references: [id])
+  petugasId     Int
+  petugas       Personel   @relation("petugas", fields: [petugasId], references: [id])
+  tanggalJemput DateTime
+  urutanRute    Int?
+  etaJemput     DateTime?
+
+  @@index([kendaraanId, tanggalJemput])
+}
+
+model Perjalanan {
+  id                 Int           @id @default(autoincrement())
+  kendaraanId        Int
+  kendaraan          Kendaraan     @relation(fields: [kendaraanId], references: [id])
+  fasilitasId        Int
+  fasilitas          Fasilitas     @relation(fields: [fasilitasId], references: [id])
+  rute               String // JSON [[lat,lng], ...]
+  waktuBerangkat     DateTime
+  durasiRencanaMenit Float
+  skenarioTerlambat  Boolean       @default(false)
+  status             String        @default("BERJALAN") // BERJALAN | TIBA
+  tibaAt             DateTime?
+  terlambatDiberitahu Boolean      @default(false)
+  permintaan         Permintaan[]
+  logs               LogTracking[]
+}
+
+model LogTracking {
+  id           Int        @id @default(autoincrement())
+  perjalananId Int
+  perjalanan   Perjalanan @relation(fields: [perjalananId], references: [id], onDelete: Cascade)
+  lat          Float
+  lng          Float
+  waktu        DateTime
+  keterangan   String?
+}
+
+model Manifes {
+  id           Int        @id @default(autoincrement())
+  nomor        String     @unique
+  permintaanId Int        @unique
+  permintaan   Permintaan @relation(fields: [permintaanId], references: [id], onDelete: Cascade)
+  qrToken      String     @unique
+  status       String // DRAFT | MENUNGGU_PERSETUJUAN_PENGIRIM | DISETUJUI_PENGIRIM | DITERIMA_PENERIMA | DITOLAK_PENERIMA
+  riwayat      String // JSON [{status, waktu, oleh}]
+  fasilitasId  Int?
+  fasilitas    Fasilitas? @relation(fields: [fasilitasId], references: [id])
+  createdAt    DateTime   @default(now())
+}
+
+model SerahTerima {
+  id             Int        @id @default(autoincrement())
+  permintaanId   Int
+  permintaan     Permintaan @relation(fields: [permintaanId], references: [id], onDelete: Cascade)
+  tahap          String // PENJEMPUTAN | PENERIMAAN
+  olehUserId     Int
+  oleh           User       @relation(fields: [olehUserId], references: [id])
+  waktu          DateTime
+  beratTerukurKg Float
+  jumlahKemasan  Int
+  kondisiKemasan String
+  catatan        String?
+  fotoUrl        String?
+}
+
+model Verifikasi {
+  id                   Int        @id @default(autoincrement())
+  permintaanId         Int        @unique
+  permintaan           Permintaan @relation(fields: [permintaanId], references: [id], onDelete: Cascade)
+  jenisSesuai          Boolean
+  karakteristikSesuai  Boolean
+  beratDokumenKg       Float
+  beratAktualKg        Float
+  selisihPersen        Float
+  jumlahKemasanDokumen Int
+  jumlahKemasanAktual  Int
+  kondisiKemasan       String
+  hasil                String // SESUAI | SESUAI_DENGAN_CATATAN | TIDAK_SESUAI
+  alasan               String // JSON array alasan
+  catatan              String?
+  waktu                DateTime
+}
+
+model Fasilitas {
+  id         Int                @id @default(autoincrement())
+  nama       String
+  alamat     String
+  wilayahId  Int
+  wilayah    Wilayah            @relation(fields: [wilayahId], references: [id])
+  lat        Float
+  lng        Float
+  area       AreaPenyimpanan[]
+  batch      BatchPengelolaan[]
+  perjalanan Perjalanan[]
+  manifes    Manifes[]
+}
+
+model AreaPenyimpanan {
+  id          Int                @id @default(autoincrement())
+  fasilitasId Int
+  fasilitas   Fasilitas          @relation(fields: [fasilitasId], references: [id], onDelete: Cascade)
+  nama        String
+  kelompok    String // INFEKSIUS | CAIR | PADAT
+  kapasitasKg Float
+  batch       BatchPengelolaan[]
+}
+
+model BatchPengelolaan {
+  id                Int             @id @default(autoincrement())
+  kode              String          @unique
+  permintaanId      Int?
+  permintaan        Permintaan?     @relation(fields: [permintaanId], references: [id], onDelete: SetNull)
+  fasilitasId       Int
+  fasilitas         Fasilitas       @relation(fields: [fasilitasId], references: [id])
+  areaId            Int
+  area              AreaPenyimpanan @relation(fields: [areaId], references: [id])
+  tanggalPenerimaan DateTime
+  beratKg           Float
+  keterangan        String?
+  proses            String?
+  tanggalProses     DateTime?
+  hasil             String?
+  beratResiduKg     Float?
+  status            String          @default("DITERIMA") // DITERIMA | DIPROSES | SELESAI
+  dokumenBukti      String          @default("[]") // JSON [{nama, url}]
+}
+
+model Notifikasi {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tipe      String
+  judul     String
+  pesan     String
+  link      String?
+  dibaca    Boolean  @default(false)
+  kunciUnik String?
+  createdAt DateTime @default(now())
+
+  @@unique([userId, kunciUnik])
+  @@index([userId, dibaca])
+}

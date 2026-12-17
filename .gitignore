@@ -1,0 +1,16 @@
+.env
+.env.local
+.env.*.local
+.vercel
+Claude outputs/
+*.db
+*.db-journal
+node_modules
+.next
+out
+prisma/dev.db
+prisma/dev.db-journal
+uploads/*
+!uploads/.gitkeep
+*.tsbuildinfo
+next-env.d.ts
