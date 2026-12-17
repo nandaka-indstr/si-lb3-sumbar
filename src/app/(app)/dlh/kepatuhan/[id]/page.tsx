@@ -24,7 +24,7 @@ export default async function DetailKepatuhan({ params }: { params: Promise<{ id
       <PageHeader
         judul={p.nama}
         kode="D2"
-        deskripsi={`${LABEL_TIPE_PENGHASIL[p.tipe]} · ${p.sektor} · ${p.wilayah.nama}`}
+        deskripsi={[LABEL_TIPE_PENGHASIL[p.tipe], p.sektor, p.wilayah.nama].filter(Boolean).join(" · ")}
         aksi={
           <>
             <LinkButton href="/dlh/kepatuhan" variant="outline">

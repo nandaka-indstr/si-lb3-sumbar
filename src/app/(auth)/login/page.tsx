@@ -1,4 +1,5 @@
 import { Leaf, MapPinned, QrCode, Recycle, Truck } from "lucide-react";
+import Link from "next/link";
 import { LoginForm } from "./LoginForm";
 
 export const metadata = { title: "Masuk" };
@@ -60,6 +61,17 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <h2 className="text-3xl font-extrabold tracking-tight">Hai, selamat datang! 👋</h2>
           <p className="mt-1.5 mb-8 text-sm text-muted-foreground">Masuk pakai akun organisasimu buat lanjut.</p>
           <LoginForm next={next} />
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            Belum punya akun?{" "}
+            <Link href="/daftar" className="font-semibold text-teal-700 hover:underline">
+              Daftar di sini
+            </Link>
+          </p>
+          <p className="mt-2 text-center text-sm">
+            <Link href="/" className="text-slate-500 hover:text-slate-800 hover:underline">
+              ← Kembali ke beranda
+            </Link>
+          </p>
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Bell, ClipboardList, Search, TriangleExclamationPoint, Truck, Wallet, Warehouse } from "lucide-react";
 import { wajibPenghasil } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -31,7 +31,7 @@ export default async function DasborPenghasil() {
     <div className="flex flex-col gap-5">
       <PageHeader
         judul={`Halo, ${ph.nama} 👋`}
-        deskripsi={`${LABEL_TIPE_PENGHASIL[ph.tipe]} · ${ph.sektor} · ${ph.wilayah.nama}`}
+        deskripsi={[LABEL_TIPE_PENGHASIL[ph.tipe], ph.sektor, ph.wilayah.nama].filter(Boolean).join(" · ")}
         aksi={
           <>
             <LinkButton href="/penghasil/cari" variant="outline">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { createContext, useActionState, useContext, useEffect, useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useFormStatus } from "react-dom";
 import { CircleCheck, CircleX, LoaderCircle } from "lucide-react";
@@ -26,7 +26,8 @@ export function ActionForm({
   konfirmasi?: string;
   onSukses?: () => void;
 }) {
-  const [state, formAction] = useActionState(action, null);
+  const [state, formAction, pending] = useActionState(action, null);
+  const [, startTransition] = useTransition();
   const router = useRouter();
   const ref = useRef<HTMLFormElement>(null);
   const suksesRef = useRef(onSukses);
@@ -39,19 +40,27 @@ export function ActionForm({
     if (state?.ok) suksesRef.current?.();
   }, [state, router, resetOnSuccess]);
   return (
-    <form
-      ref={ref}
-      action={formAction}
-      className={className}
-      onSubmit={(e) => {
-        if (konfirmasi && !window.confirm(konfirmasi)) e.preventDefault();
-      }}
-    >
-      {children}
-      <PesanAksi state={state} />
-    </form>
+    <PendingCtx.Provider value={pending}>
+      <form
+        ref={ref}
+        className={className}
+        onSubmit={(e) => {
+          // Kirim manual (bukan `action={}`) supaya React tidak mengosongkan isian saat validasi gagal.
+          e.preventDefault();
+          if (pending) return;
+          if (konfirmasi && !window.confirm(konfirmasi)) return;
+          const fd = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
+          startTransition(() => formAction(fd));
+        }}
+      >
+        {children}
+        <PesanAksi state={state} />
+      </form>
+    </PendingCtx.Provider>
   );
 }
+
+const PendingCtx = createContext(false);
 
 export function PesanAksi({ state }: { state: HasilAksi }) {
   if (!state?.pesan) return null;
@@ -77,7 +86,9 @@ export function SubmitButton({
   name,
   value,
 }: { children: React.ReactNode; className?: string; name?: string; value?: string } & VariantProps<typeof buttonVariants>) {
-  const { pending } = useFormStatus();
+  const { pending: pendingForm } = useFormStatus();
+  const pendingAksi = useContext(PendingCtx);
+  const pending = pendingForm || pendingAksi;
   return (
     <Button type="submit" disabled={pending} className={className} variant={variant} size={size} name={name} value={value}>
       {pending ? <LoaderCircle className="animate-spin" /> : null}

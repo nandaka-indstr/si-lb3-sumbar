@@ -11,7 +11,9 @@ export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const sesi = await bacaTokenSesi(req.cookies.get(COOKIE_SESI)?.value);
 
-  if (pathname === "/login") {
+  // Halaman publik: beranda edukasi, masuk, daftar.
+  if (pathname === "/") return NextResponse.next();
+  if (pathname === "/login" || pathname === "/daftar") {
     if (sesi) return NextResponse.redirect(new URL(BERANDA_PERAN[sesi.peran], req.url));
     return NextResponse.next();
   }
@@ -19,11 +21,9 @@ export async function proxy(req: NextRequest) {
   if (!sesi) {
     if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Belum masuk" }, { status: 401 });
     const url = new URL("/login", req.url);
-    if (pathname !== "/") url.searchParams.set("next", pathname);
+    url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
   }
-
-  if (pathname === "/") return NextResponse.redirect(new URL(BERANDA_PERAN[sesi.peran], req.url));
 
   for (const [prefix, peran] of Object.entries(AREA_PERAN)) {
     if ((pathname === prefix || pathname.startsWith(prefix + "/")) && sesi.peran !== peran) {
