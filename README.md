@@ -3,6 +3,8 @@
 **Sistem Informasi Pengelolaan dan Pengangkutan Limbah B3 Terintegrasi (Sumatera Barat)**
 Prototipe tugas kuliah Teknik Industri, Universitas Andalas. Bisa dijalankan di `localhost` maupun online (Vercel + Neon).
 
+**Versi online:** https://si-lb3-sumbar.vercel.app
+
 > **PROTOTIPE — DATA DUMMY.** Lokasi & wilayah nyata, tetapi seluruh nama perusahaan, rumah sakit, pengelola, dan orang **fiktif**. Tarif adalah **angka ilustratif, bukan harga pasar**.
 
 Stack: Next.js 16 (App Router) + TypeScript · Tailwind CSS 4 + komponen bergaya shadcn/ui · Prisma 6 + PostgreSQL (Neon) · Leaflet/react-leaflet (tile OpenStreetMap) · Recharts (termasuk Sankey) · `qrcode` + `html5-qrcode` · JWT (`jose`) di cookie httpOnly + `bcryptjs` · `zod` · `@faker-js/faker` (id_ID, seed tetap) · `vitest`.
